@@ -52,3 +52,16 @@ Mkfile.old
 dkms.conf
 .README.md.swp
 *.pdf
+
+# hub
+node_modules/
+site/
+.serve/
+web/dist/
+web/bin/
+web/src/data.gen.json
+website/out/
+website/.next/
+docs/shell0*.mdx
+docs/c[01]*.mdx
+docs/rush0*.mdx

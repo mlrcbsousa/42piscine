@@ -1,0 +1,56 @@
+---
+title: Development
+description: "How the site is built: Make targets, collecting the exercises, compiling them to WebAssembly, the runner and the docs site, and their Playwright tests."
+---
+
+## Make targets
+
+```bash
+make test       # tests/run.mjs: recorded runs under sanitizers
+make hub        # collect every exercise into the runner and the docs pages
+make wasm       # every C exercise to WebAssembly in web/bin, then check every case (needs emsdk)
+make web        # the runner in web/dist
+make docs       # this site in site/, runner at /demo/
+make e2e        # Playwright on the built site
+make help       # all targets
+```
+
+## How it is built
+
+`hub/exercises.json` lists every exercise: its title, a one-line description, its kind (`fn` for a function with a test driver, `prog` for a program with its own `main`, `sh` for shell) and its files. `hub/exercises.mjs` turns that into build steps, shared by the tests, the collector and the WebAssembly build.
+
+`hub/collect.mjs` reads each exercise's files without the file header, its driver and its recorded cases, and writes:
+
+- `web/src/data.gen.json`, bundled into the runner;
+- `docs/<module>.mdx`, one page per module with two sample runs per exercise.
+
+`hub/wasm.mjs` compiles each C exercise with `emcc` into `web/bin/<module>-<exercise>.js` and `.wasm`, then runs every recorded case in Node.js and compares it like `tests/run.mjs` does. The flags that matter:
+
+- `-sMODULARIZE -sINVOKE_RUN=0 -sEXIT_RUNTIME=1`: one fresh instance per run, started with `callMain(args)`;
+- `-sGLOBAL_BASE=1048576`: data from 1 MiB up, so printed addresses have six or more hex digits and normalise to `0xADDRESS` like the native runs;
+- `thisProgram` set to `./<name>`, so `argv[0]` matches the recordings.
+
+Input and output go through `FS.init` byte by byte rather than `print`, which would add a newline to an unfinished last line. CI pins the emscripten version (`EMSDK_VERSION` in `pages.yml`).
+
+## The runner
+
+`web/` is one TypeScript file bundled with esbuild into a single HTML page. It builds every node with `textContent`, so program output and source are never parsed as HTML. The address in the bar keeps the module, exercise and run (`#c04/ex05/defaults`), so a link opens the same view.
+
+**Run** starts the program in a Web Worker (`web/src/program.worker.ts`, built to `worker.js`): it loads `bin/<program>.js`, writes the case's input files into a working folder, runs the program with the arguments and input from the form, and sends back the output and the exit code. The page stops a run that takes more than 10 seconds. With the recorded arguments and input it says whether the output matches the recording. Shell exercises are replay-only.
+
+## Tests
+
+`web/e2e/` holds the Playwright tests: every docs page renders and its internal links resolve, link-preview tags, no sideways scrolling and 16px fields on phones, and the runner (every exercise present, replaying a run, the address in the bar, source tabs). `live.spec.ts` presses **Run** on every recorded C case and expects the recorded output, then checks custom arguments and standard input.
+
+## Layout
+
+```text
+shell00/ … c13/ rush00/ rush01/   the exercises, as written in the bootcamp (plus bug fixes)
+tests/run.mjs                     recorded-run checker
+tests/drivers/                    main() for every function exercise
+tests/cases/                      recorded runs
+hub/                              exercises.json, collect.mjs and wasm.mjs
+web/                              the runner
+website/                          the docs site (Fumadocs)
+docs/                             pages; the module pages are generated
+```

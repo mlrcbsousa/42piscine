@@ -15,7 +15,7 @@
 int		ft_atoi_base(char *str, char *base);
 int		sanitized_base(char *base);
 
-int	digits_in(long nbr, int n)
+int	digits_in(long long nbr, int n)
 {
 	int	length;
 
@@ -30,7 +30,7 @@ int	digits_in(long nbr, int n)
 
 char	*ft_convert_base(char *nbr, char *base_from, char *base_to)
 {
-	long	value;
+	long long	value;
 	char	*result;
 	int		n;
 	int		size;

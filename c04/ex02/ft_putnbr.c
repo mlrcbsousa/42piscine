@@ -19,7 +19,7 @@ void	ft_putchar(char c)
 
 void	ft_putnbr(int nb)
 {
-	long	n;
+	long long	n;
 
 	n = nb;
 	if (n < 0)

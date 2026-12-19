@@ -1,0 +1,54 @@
+---
+title: C fundamentals
+description: "130 small C and shell exercises in 18 modules, from write(2) and pointers to malloc, files, function pointers, linked lists and binary trees, each tested under AddressSanitizer."
+---
+
+<Hero
+  label="c-fundamentals"
+  title={<>C from<br />write(2) up.</>}
+  lead="A personal learning project from a school bootcamp: four weeks of C and shell, 130 exercises from printing a character with write(2) to linked lists, binary trees and a hexdump clone. Every exercise builds on its own and runs in CI under AddressSanitizer, LeakSanitizer and UBSan against recorded runs. The runner shows the source next to those runs and runs the real C in your browser, compiled to WebAssembly."
+  image="assets/runner.png"
+  imageAlt="The runner: module and exercise buttons, a terminal with a run, and the source with highlighting"
+  demo="demo/"
+  github="https://github.com/mlrcbsousa/c-fundamentals"
+/>
+
+<Spec items={[["language", "C17 and POSIX sh, -Wall -Wextra -Werror"], ["modules", "18 modules, 130 exercises"], ["tests", "165 recorded runs under ASan, LSan and UBSan, gcc and clang"], ["browser", "every C exercise in WebAssembly, with your own arguments"]]} />
+
+## The modules
+
+| Module | Topic | Exercises |
+| --- | --- | --- |
+| [shell00](/shell00/) | Shell basics | file permissions, tar, ls, git, find, a magic file |
+| [shell01](/shell01/) | Shell pipelines | groups, find, sed, awk, tr and bc one-liners |
+| [c00](/c00/) | Output with write | characters, numbers, combinations |
+| [c01](/c01/) | Pointers | swap, div and mod, reversing and sorting arrays |
+| [c02](/c02/) | Strings | strcpy, strlcpy, case, non-printable bytes, a memory dump |
+| [c03](/c03/) | Comparison and search | strcmp, strcat, strstr, strlcat |
+| [c04](/c04/) | Numbers and bases | putnbr, atoi, any base |
+| [c05](/c05/) | Recursion | factorial, power, Fibonacci, primes, ten queens |
+| [c06](/c06/) | Program arguments | print, reverse and sort argv |
+| [c07](/c07/) | Memory allocation | strdup, ranges, join, base conversion, split |
+| [c08](/c08/) | Headers and structs | macros, typedefs, a struct array from argv |
+| [c09](/c09/) | Libraries and Makefiles | a static library, ft_split |
+| [c10](/c10/) | Files | display_file, cat, tail -c, hexdump -C |
+| [c11](/c11/) | Function pointers | map, any, count_if, is_sort, a calculator, sorting |
+| [c12](/c12/) | Linked lists | 18 list functions |
+| [c13](/c13/) | Binary trees | walks, insertion, search, height, by level |
+| [rush00](/rush00/) | Team weekend | rectangles in five styles |
+| [rush01](/rush01/) | Team weekend | a 4 by 4 skyscraper puzzle solver |
+
+## Quick start
+
+```bash
+git clone https://github.com/mlrcbsousa/c-fundamentals.git && cd c-fundamentals
+make test                     # every exercise, recorded runs under sanitizers
+node tests/run.mjs c04        # one module
+node tests/run.mjs c10/ex03   # one exercise
+```
+
+Or [open the runner](/demo/): pick a module and an exercise, read the code, change the arguments or the input and press **Run**. **Replay** shows the run recorded in CI.
+
+## What the tests found
+
+The exercises are kept as written during the bootcamp, except where the tests found a real bug. Recording every exercise under sanitizers, then compiling it again for 32-bit WebAssembly, found about 25: `INT_MIN` negated in every `putnbr`, signed overflow in `atoi`, reads past the end of an array in `ft_sort_int_tab`, `strlcpy` and `strlcat` writing past their buffer, `strcmp` comparing signed bytes, an unfinished `ft_print_memory`, a ten queens solver that printed the board instead of the solutions, `ft_split` buffers one byte short, a `hexdump -C` that broke lines at every read, `long` assumed to be 64 bits, and a `sed` script that only worked with BSD sed. Each fix is in the history.

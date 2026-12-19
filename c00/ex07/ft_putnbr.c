@@ -14,7 +14,7 @@
 
 void	ft_putnbr(int nb)
 {
-	long	n;
+	long long	n;
 	char	c;
 
 	n = nb;

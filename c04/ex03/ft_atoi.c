@@ -13,7 +13,7 @@
 int	ft_atoi(char *str)
 {
 	int		sign;
-	long	number;
+	long long	number;
 
 	while (*str == ' ' || (*str >= '\t' && *str <= '\r'))
 		str++;
@@ -28,8 +28,8 @@ int	ft_atoi(char *str)
 	while (*str >= '0' && *str <= '9')
 	{
 		number = 10 * number + (*str - '0');
-		if (number > 2147483648L)
-			number = 2147483648L;
+		if (number > 2147483648LL)
+			number = 2147483648LL;
 		str++;
 	}
 	return ((int)(sign * number));

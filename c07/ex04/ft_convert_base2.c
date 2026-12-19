@@ -55,7 +55,7 @@ int	ft_atoi_base(char *str, char *base)
 {
 	int		n;
 	int		sign;
-	long	number;
+	long long	number;
 
 	n = base_length(base);
 	if (n < 2)
@@ -70,8 +70,8 @@ int	ft_atoi_base(char *str, char *base)
 	while (index_in(*str, base) >= 0)
 	{
 		number = number * n + index_in(*str++, base);
-		if (number > 2147483648L)
-			number = 2147483648L;
+		if (number > 2147483648LL)
+			number = 2147483648LL;
 	}
 	return ((int)(sign * number));
 }

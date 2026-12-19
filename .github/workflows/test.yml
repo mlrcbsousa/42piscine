@@ -1,0 +1,34 @@
+name: test
+
+# Builds every exercise with gcc and clang (-Wall -Wextra -Werror) and checks
+# the recorded runs under AddressSanitizer, LeakSanitizer and UBSan.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.cc }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        cc: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Sanitizer runtime for clang
+        if: matrix.cc == 'clang'
+        run: dpkg -s libclang-rt-18-dev >/dev/null 2>&1 || (sudo apt-get update -q && sudo apt-get install -y -q libclang-rt-18-dev)
+      - name: Recorded runs under sanitizers
+        env:
+          CC: ${{ matrix.cc }}
+        run: node tests/run.mjs

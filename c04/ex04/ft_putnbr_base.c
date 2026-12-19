@@ -34,7 +34,7 @@ int	base_length(char *base)
 	return (n);
 }
 
-void	put_base(long nbr, char *base, int n)
+void	put_base(long long nbr, char *base, int n)
 {
 	if (nbr >= n)
 		put_base(nbr / n, base, n);
@@ -44,7 +44,7 @@ void	put_base(long nbr, char *base, int n)
 void	ft_putnbr_base(int nbr, char *base)
 {
 	int		n;
-	long	value;
+	long long	value;
 
 	n = base_length(base);
 	if (n < 2)

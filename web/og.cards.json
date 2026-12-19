@@ -1,0 +1,18 @@
+[
+  {
+    "out": "../docs/assets/og.jpg",
+    "path": "c-fundamentals",
+    "title": ["C from", "write(2) up."],
+    "meta": "pointers · strings · malloc · files · lists · trees",
+    "image": "../docs/assets/runner.png",
+    "position": "22% 40%"
+  },
+  {
+    "out": "../docs/assets/og-demo.jpg",
+    "path": "c-fundamentals/demo",
+    "title": ["Read it,", "then run it."],
+    "meta": "C exercise runner · 130 exercises in WebAssembly",
+    "image": "../docs/assets/runner.png",
+    "position": "22% 40%"
+  }
+]
