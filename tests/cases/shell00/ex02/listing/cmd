@@ -1,0 +1,1 @@
+tar -tvf "$EX/exo2.tar" | awk '{$2 = ""; print}' | tr -s " "

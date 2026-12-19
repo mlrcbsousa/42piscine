@@ -1,0 +1,7 @@
+next_prime(-7) = 2
+next_prime(0) = 2
+next_prime(2) = 2
+next_prime(4) = 5
+next_prime(90) = 97
+next_prime(7920) = 7927
+next_prime(2147483646) = 2147483647

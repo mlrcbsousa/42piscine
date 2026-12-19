@@ -1,0 +1,6 @@
+"hello world  foo" by " " -> ["hello", "world", "foo"]
+"a,b;;c," by ",;" -> ["a", "b", "c"]
+"" by " " -> []
+"   " by " " -> []
+"nothing" by "" -> ["nothing"]
+"xxhixxthere" by "x" -> ["hi", "there"]

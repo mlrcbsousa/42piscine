@@ -1,0 +1,4 @@
+size 0 -> ""
+size 1 -> "one"
+size 2 -> "one, two"
+size 3 -> "one, two, three"

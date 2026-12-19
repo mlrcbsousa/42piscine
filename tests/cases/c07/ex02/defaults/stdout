@@ -1,0 +1,4 @@
+ultimate_range(0, 5) -> size 5, range 0, 1, 2, 3, 4
+ultimate_range(-3, 3) -> size 6, range -3, -2, -1, 0, 1, 2
+ultimate_range(5, 5) -> size 0, range NULL
+ultimate_range(7, 2) -> size 0, range NULL

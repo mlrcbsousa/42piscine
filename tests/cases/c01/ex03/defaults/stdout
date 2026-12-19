@@ -1,0 +1,3 @@
+42, 5 -> div 8, mod 2 (ok)
+-7, 2 -> div -3, mod -1 (ok)
+10, 10 -> div 1, mod 0 (ok)

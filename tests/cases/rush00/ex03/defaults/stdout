@@ -1,0 +1,20 @@
+rush(5, 3)
+ABBBC
+B   B
+ABBBC
+rush(5, 1)
+ABBBC
+rush(1, 1)
+A
+rush(1, 5)
+A
+B
+B
+B
+A
+rush(4, 4)
+ABBC
+B  B
+B  B
+ABBC
+rush(0, 0)

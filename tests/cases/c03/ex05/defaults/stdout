@@ -1,0 +1,6 @@
+"Hello" + " world", 20 -> returns 11, dest "Hello world" (ok)
+"Hello" + " world", 8 -> returns 11, dest "Hello w" (ok)
+"Hello" + " world", 5 -> returns 11, dest "Hello" (ok)
+"Hello" + " world", 3 -> returns 9, dest "Hello" (ok)
+"Hello" + " world", 0 -> returns 6, dest "Hello" (ok)
+"" + "abc", 2 -> returns 3, dest "a" (ok)

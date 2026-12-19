@@ -1,0 +1,4 @@
+cp -r "$EX"/. .
+make -s && ar t libft.a | sort
+make -s clean && ls srcs
+make -s fclean && ls

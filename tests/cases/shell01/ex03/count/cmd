@@ -1,0 +1,2 @@
+mkdir -p a/b; touch x y a/z a/b/w
+sh "$EX/count_files.sh"

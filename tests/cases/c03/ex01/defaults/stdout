@@ -1,0 +1,7 @@
+"abc" vs "abd", 2 -> sign 0 (ok)
+"abc" vs "abd", 3 -> sign -1 (ok)
+"abc" vs "abc", 10 -> sign 0 (ok)
+"" vs "a", 1 -> sign -1 (ok)
+"a" vs "", 0 -> sign 0 (ok)
+"ab" vs "abc", 3 -> sign -1 (ok)
+"\xc3" vs "a", 1 -> sign 1 (ok)

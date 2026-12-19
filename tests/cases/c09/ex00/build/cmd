@@ -1,0 +1,3 @@
+cp "$EX"/*.c "$EX/libft_creator.sh" .
+sh libft_creator.sh
+ar t libft.a | sort

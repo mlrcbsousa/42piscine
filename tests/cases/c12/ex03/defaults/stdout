@@ -1,0 +1,8 @@
+[]
+  last -> NULL
+[a]
+  last -> a
+[a, b]
+  last -> b
+[a, b, c]
+  last -> c

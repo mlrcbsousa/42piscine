@@ -1,0 +1,2 @@
+mkdir -p a/b; touch one.sh a/two.sh a/b/three.sh notes.txt four.sh.bak
+sh "$EX/find_sh.sh" | sort

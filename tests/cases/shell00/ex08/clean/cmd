@@ -1,0 +1,4 @@
+mkdir -p sub
+touch "#draft#" "notes~" keep.c "sub/old~" "sub/#tmp#" sub/keep.h
+sh "$EX/clean" | sort
+echo "left:"; find . -type f | sort

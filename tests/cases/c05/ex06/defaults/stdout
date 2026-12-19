@@ -1,0 +1,11 @@
+is_prime(-7) = 0
+is_prime(0) = 0
+is_prime(1) = 0
+is_prime(2) = 1
+is_prime(3) = 1
+is_prime(4) = 0
+is_prime(17) = 1
+is_prime(561) = 0
+is_prime(7919) = 1
+is_prime(2147483629) = 1
+is_prime(2147483647) = 1

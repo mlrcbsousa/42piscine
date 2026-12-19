@@ -1,0 +1,3 @@
+printf "%041d42 and more" 0 > yes
+printf "only 42 at the start" > no
+file -m "$EX/ft_magic" yes no

@@ -1,0 +1,3 @@
+"hello" -> 5 (strlen 5, ok)
+"" -> 0 (strlen 0, ok)
+"a longer sentence with spaces" -> 29 (strlen 29, ok)

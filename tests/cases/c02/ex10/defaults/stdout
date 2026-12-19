@@ -1,0 +1,5 @@
+"hello", 10 -> returns 5, dest "hello" (ok)
+"hello", 3 -> returns 5, dest "he" (ok)
+"hello", 1 -> returns 5, dest "" (ok)
+"hello", 0 -> returns 5, dest "(untouched)" (ok)
+"", 5 -> returns 0, dest "" (ok)

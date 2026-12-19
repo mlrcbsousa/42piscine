@@ -1,0 +1,4 @@
+[0] size 5, str "first", copy "first" (a real copy)
+[1] size 0, str "", copy "" (a real copy)
+[2] size 10, str "third word", copy "third word" (a real copy)
+3 elements, then str = NULL

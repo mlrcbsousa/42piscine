@@ -1,0 +1,3 @@
+"hello" (returns dest: yes, ok)
+"" (returns dest: yes, ok)
+"with spaces" (returns dest: yes, ok)

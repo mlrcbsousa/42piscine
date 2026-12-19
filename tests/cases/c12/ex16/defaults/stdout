@@ -1,0 +1,6 @@
+insert m: [m]
+insert c: [c, m]
+insert x: [c, m, x]
+insert a: [a, c, m, x]
+insert m: [a, c, m, m, x]
+insert z: [a, c, m, m, x, z]

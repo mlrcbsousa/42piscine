@@ -1,0 +1,3 @@
+# the example from the exercise: Salut
+FT_NBR1="\\'?\"\\\"'\\" FT_NBR2=rcrdmddd sh "$EX/add_chelou.sh"
+FT_NBR1='\"' FT_NBR2=rc sh "$EX/add_chelou.sh"

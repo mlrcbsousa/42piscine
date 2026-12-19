@@ -1,0 +1,8 @@
+"abcXYZ" -> 1 (ok)
+"" -> 1 (ok)
+"0123" -> 0 (ok)
+"abc" -> 1 (ok)
+"ABC" -> 1 (ok)
+"hello world" -> 0 (ok)
+"tab\there" -> 0 (ok)
+"a1" -> 0 (ok)

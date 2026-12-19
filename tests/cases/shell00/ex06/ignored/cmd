@@ -1,0 +1,6 @@
+export GIT_AUTHOR_NAME=me GIT_AUTHOR_EMAIL=me@example.com GIT_COMMITTER_NAME=me GIT_COMMITTER_EMAIL=me@example.com GIT_AUTHOR_DATE="2021-01-06T12:00:00Z" GIT_COMMITTER_DATE="2021-01-06T12:00:00Z"
+git init -q .
+printf "*.log\nbuild/\n" > .gitignore
+mkdir build; touch app.log build/out.o notes.txt
+git add .gitignore && git commit -q -m init
+sh "$EX/git_ignore.sh"
