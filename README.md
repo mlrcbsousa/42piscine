@@ -3,9 +3,9 @@
 Four weeks of C and shell from a school bootcamp, a personal learning project: 130 small exercises in 18 modules, from printing a character with `write(2)` to linked lists, binary trees and a `hexdump -C` clone.
 
 - Docs, one page per module: https://mlrcbsousa.github.io/c-fundamentals/
-- Runner (source, recorded runs, and every C exercise compiled to WebAssembly with your own arguments): https://mlrcbsousa.github.io/c-fundamentals/demo/
+- Runner (source next to every recorded run): https://mlrcbsousa.github.io/c-fundamentals/demo/
 
-![The runner: a terminal running ft_hexdump -C next to its source](docs/assets/runner.png)
+![The runner: a recorded run of ft_hexdump -C next to its source](docs/assets/runner.png)
 
 ## Modules
 
@@ -40,6 +40,6 @@ CC=clang make test            # with clang
 make docs                     # the docs site and the runner in site/ (make help for all targets)
 ```
 
-Most exercises are a function with no `main`: `tests/drivers/` has a small `main` for each, which calls it with its arguments and compares with the C library where there is an equivalent. Every C exercise builds with `-Wall -Wextra -Werror`, and CI runs all 165 recorded runs with gcc and clang, then again in WebAssembly in Node.js and in a browser. See [testing](https://mlrcbsousa.github.io/c-fundamentals/testing/).
+Most exercises are a function with no `main`: `tests/drivers/` has a small `main` for each, which calls it with its arguments and compares with the C library where there is an equivalent. Every C exercise builds with `-Wall -Wextra -Werror`, and CI runs all 165 recorded runs with gcc and clang. See [testing](https://mlrcbsousa.github.io/c-fundamentals/testing/).
 
 The exercises are kept as written during the bootcamp, except where the tests found a bug; each fix is in the history.

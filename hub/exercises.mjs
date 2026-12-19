@@ -1,5 +1,5 @@
 // The exercise list (hub/exercises.json) and how each one builds; shared by
-// tests/run.mjs, hub/collect.mjs and hub/wasm.mjs.
+// tests/run.mjs and hub/collect.mjs.
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";

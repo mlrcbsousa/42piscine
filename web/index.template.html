@@ -6,13 +6,13 @@
 <title>C exercise runner</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%230a0a0b%22/%3E%3Cpath d=%22M3 5l3 3-3 3%22 stroke=%22%237b93ff%22 stroke-width=%221.6%22 fill=%22none%22/%3E%3Cpath d=%22M8 11h5%22 stroke=%22%23f2f2f0%22 stroke-width=%221.6%22/%3E%3C/svg%3E">
 <meta name="version" content="__VERSION__" data-sha="__SHA__">
-<meta name="description" content="130 C and shell exercises in 18 modules, from write(2) to linked lists and binary trees: read the source, run the real C in your browser, or replay the runs recorded under AddressSanitizer.">
+<meta name="description" content="130 C and shell exercises in 18 modules, from write(2) to linked lists and binary trees: read the source next to the runs recorded under AddressSanitizer.">
 <link rel="canonical" href="__SITE_URL__/demo/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="c-fundamentals · manuel.software">
 <meta property="og:url" content="__SITE_URL__/demo/">
 <meta property="og:title" content="C exercise runner">
-<meta property="og:description" content="130 C exercises, from write(2) to binary trees: the source next to the real program, running in your browser.">
+<meta property="og:description" content="130 C exercises, from write(2) to binary trees: the source next to recorded runs of the real programs.">
 <meta property="og:image" content="__SITE_URL__/demo/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -64,10 +64,6 @@
   .tabs { display: flex; gap: 4px; overflow-x: auto; flex-wrap: nowrap; }
   .tabs button { white-space: nowrap; min-height: 36px; padding: 6px 10px; }
   .tabs button[aria-selected=true] { background: var(--bg); border-color: var(--fg); }
-  .run { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; align-items: start; padding: 10px 8px 2px; }
-  .run label { font: 12px var(--mono); color: var(--muted-fg); padding-top: 10px; }
-  .run input, .run textarea { font: 16px/1.4 var(--mono); color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; width: 100%; min-height: 40px; resize: vertical; }
-  .run input:focus, .run textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
   .primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
   .result { font: 12px var(--mono); margin: 0; padding: 0 12px; }
   .result:empty { display: none; } .result[data-result=match] { color: var(--ok); } .result[data-result=differs], .result[data-result=error] { color: var(--err); }
@@ -86,7 +82,7 @@
 </header>
 <main>
   <div><h1>C exercise runner</h1>
-  <p class="lead">130 small C and shell exercises, from write(2) to linked lists and binary trees. Pick one, read the source, and run the real C in your browser (compiled to WebAssembly) with your own arguments and input, or replay the runs recorded in CI under AddressSanitizer and UBSan. Function exercises run through their test driver: give it your own values as arguments.</p></div>
+  <p class="lead">130 small C and shell exercises, from write(2) to linked lists and binary trees. Pick one, read the source, and replay the runs recorded in CI under AddressSanitizer and UBSan. Function exercises run through a small test driver, shown next to the source.</p></div>
   <section class="picker" aria-label="Pick an exercise">
     <div class="row" id="modules"><span>module</span></div>
     <div class="row" id="exercises"><span>exercise</span></div>
@@ -95,14 +91,7 @@
   <section id="about" aria-live="polite"><h2></h2><p></p></section>
   <div class="stage">
     <section class="card" aria-label="Terminal">
-      <form class="run" id="runform" aria-label="Arguments and input">
-        <label for="args">arguments</label>
-        <input id="args" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="none">
-        <label for="stdin">input</label>
-        <textarea id="stdin" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="none (stdin is empty)"></textarea>
-      </form>
-      <div class="bar"><button class="primary" data-live title="Run the real program, compiled to WebAssembly, in your browser">Run</button><button data-run title="Replay the recorded run">Replay</button><button data-all>Show all</button><button data-reset title="Back to the recorded arguments and input">Reset</button></div>
-      <p class="result" id="result" role="status" data-result=""></p>
+      <div class="bar"><button class="primary" data-run title="Replay the recorded run">Replay</button><button data-all>Show all</button></div>
       <pre class="term" id="term" aria-label="Program output"></pre>
       <p class="note" id="note"></p>
     </section>
@@ -112,7 +101,7 @@
     </section>
   </div>
 </main>
-<footer><span>Run: the real sources built with emscripten. Replay: runs recorded by <code>tests/run.mjs</code></span><span>Build <code data-version>__VERSION__</code> · <a href="../">docs</a> · <a href="__REPO_URL__">source</a></span></footer>
+<footer><span>Runs recorded by <code>tests/run.mjs</code> in CI</span><span>Build <code data-version>__VERSION__</code> · <a href="../">docs</a> · <a href="__REPO_URL__">source</a></span></footer>
 <script>/*BUNDLE*/</script>
 </body>
 </html>

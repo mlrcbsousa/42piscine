@@ -19,7 +19,7 @@ then runs each recorded case in an empty folder and compares:
 
 Most exercises are a function with no `main`. Each one gets a driver, `tests/drivers/<module>/<exercise>.c`, which is its `main`: it calls the function with every command-line argument, or with built-in examples when there are none, and prints the result. Where the C library has the same function (`strlen`, `strncpy`, `strcmp`, `strstr`, `strdup`, BSD `strlcpy` and `strlcat`), the driver prints `ok` or `DIFFERS` after comparing the two, and a `DIFFERS` anywhere fails the case. The list and tree drivers free everything they build, so LeakSanitizer checks the exercises that free memory.
 
-The runner shows each driver as a **test driver** tab next to the exercise's own files, and its **Run** button passes your arguments to it.
+The runner shows each driver as a **test driver** tab next to the exercise's own files. To try your own values, build an exercise with its driver and pass them as arguments.
 
 ## Shell exercises
 
@@ -51,4 +51,4 @@ CC=clang node tests/run.mjs        # another compiler
 
 ## CI
 
-Every push runs `tests/run.mjs` with `gcc` and `clang`. The docs workflow compiles every C exercise with [emscripten](https://emscripten.org) (`hub/wasm.mjs`) and checks every recorded case against the WebAssembly build in Node.js, then again in a browser through the runner's **Run** button (Playwright, on desktop and phone sizes). WebAssembly is a 32-bit target, so it found the exercises that assumed a 64-bit `long`.
+Every push runs `tests/run.mjs` with `gcc` and `clang`. The docs workflow builds this site and the runner and tests them with Playwright, on desktop and phone sizes.

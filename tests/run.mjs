@@ -35,7 +35,7 @@ const cc = process.env.CC || "cc";
 // C17: the list exercises keep the prototype they were given, int (*cmp)(),
 // which C23 reads as a function taking no arguments; clang also warns about it
 // in every standard.
-const STD = ["-std=gnu17", ...(/clang|emcc/.test(cc) ? ["-Wno-deprecated-non-prototype"] : [])];
+const STD = ["-std=gnu17", ...(/clang/.test(cc) ? ["-Wno-deprecated-non-prototype"] : [])];
 const SANITIZE = ["-g", "-fsanitize=address,undefined", "-fno-omit-frame-pointer", "-fno-sanitize-recover=all"];
 const FLAGS = ["-Wall", "-Wextra", "-Werror", ...STD, ...(process.env.NO_SANITIZE ? [] : SANITIZE)];
 const env = { ...process.env, ASAN_OPTIONS: "detect_leaks=1:halt_on_error=1", UBSAN_OPTIONS: "print_stacktrace=1:halt_on_error=1", LC_ALL: "C" };

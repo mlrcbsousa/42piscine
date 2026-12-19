@@ -11,7 +11,7 @@
     "out": "../docs/assets/og-demo.jpg",
     "path": "c-fundamentals/demo",
     "title": ["Read it,", "then run it."],
-    "meta": "C exercise runner · 130 exercises in WebAssembly",
+    "meta": "C exercise runner · source and recorded runs",
     "image": "../docs/assets/runner.png",
     "position": "22% 40%"
   }

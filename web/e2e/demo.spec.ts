@@ -48,14 +48,10 @@ test("a program shows the files it reads and its errors", async ({ page }) => {
   await expect(term).toContainText("from standard input");
 });
 
-test("shell exercises replay their commands and cannot be run", async ({ page }) => {
+test("shell exercises replay their commands", async ({ page }) => {
   await page.goto("demo/#shell01/ex08/add");
   await expect(page.locator("#term")).toContainText("Salut");
   await expect(page.locator("#term")).toContainText('$ FT_NBR1=');
-  await expect(page.getByRole("button", { name: "Run", exact: true })).toBeHidden();
-  await expect(page.locator("#runform")).toBeHidden();
-  await page.locator("#modules button", { hasText: "c00" }).click();
-  await expect(page.getByRole("button", { name: "Run", exact: true })).toBeVisible();
 });
 
 test("picking a module and an exercise updates the address and the source", async ({ page }) => {

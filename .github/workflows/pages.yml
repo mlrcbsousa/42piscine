@@ -1,7 +1,7 @@
 name: Docs and demo
 
-# Builds the Fumadocs site with the runner at /demo/ (every C exercise in
-# WebAssembly), tests both with Playwright, deploys main to GitHub Pages, then tests the live site and checks
+# Builds the Fumadocs site with the runner at /demo/ (recorded runs), tests
+# both with Playwright, deploys main to GitHub Pages, then tests the live site and checks
 # that it serves the commit that was just deployed.
 
 on:
@@ -17,7 +17,6 @@ permissions:
 # path and canonical URL come from it (a rename then needs no code change).
 env:
   DOCS_BASE_PATH: /${{ github.event.repository.name }}
-  EMSDK_VERSION: 7.0.5 # pinned: hub/wasm.mjs output is checked against it
   SITE_URL_CANONICAL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
 
 concurrency:
@@ -39,19 +38,6 @@ jobs:
           cache-dependency-path: |
             web/package-lock.json
             website/package-lock.json
-      # The runner's Run button: every exercise compiled to WebAssembly, then
-      # every recorded case checked against the WebAssembly build (hub/wasm.mjs).
-      - name: Cache emscripten
-        uses: actions/cache@v4
-        with:
-          path: ~/emsdk
-          key: emsdk-${{ env.EMSDK_VERSION }}
-      - name: Install emscripten ${{ env.EMSDK_VERSION }}
-        run: |
-          [ -d ~/emsdk ] || git clone --depth 1 https://github.com/emscripten-core/emsdk.git ~/emsdk
-          ~/emsdk/emsdk install "$EMSDK_VERSION" && ~/emsdk/emsdk activate "$EMSDK_VERSION"
-      - name: Build the exercises to WebAssembly and check every recorded case
-        run: source ~/emsdk/emsdk_env.sh && node hub/wasm.mjs
       - name: Build docs + demo into site/
         env:
           SITE_URL: ${{ env.SITE_URL_CANONICAL }}

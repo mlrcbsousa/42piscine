@@ -50,7 +50,7 @@ for (const x of exercises()) {
       files: filesIn(join(cd, "files")),
     });
   }
-  m.exercises[x.ex] = { title: x.e.title, about: x.e.about, kind: x.e.kind, dir: x.dir, bin: x.bin, live: x.e.kind !== "sh", files, cases };
+  m.exercises[x.ex] = { title: x.e.title, about: x.e.about, kind: x.e.kind, dir: x.dir, bin: x.bin, files, cases };
 }
 writeFileSync(join(root, "web/src/data.gen.json"), JSON.stringify(data));
 
