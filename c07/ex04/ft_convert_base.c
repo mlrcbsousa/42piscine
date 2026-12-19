@@ -15,46 +15,45 @@
 int		ft_atoi_base(char *str, char *base);
 int		sanitized_base(char *base);
 
-int		dec_to_base_len(int nbr, int n, int length)
+int	digits_in(long nbr, int n)
 {
-	if (nbr > n - 1)
-		return (dec_to_base_len(nbr / n, n, length + 1));
-	else
-		return (length);
-}
+	int	length;
 
-void	dec_to_base(char *nbr, char *base, int n, int dec)
-{
-	if (dec > n - 1)
-		dec_to_base(nbr - 1, base, n, dec / n);
-	*nbr = base[dec % n];
+	length = 1;
+	while (nbr >= n)
+	{
+		nbr /= n;
+		length++;
+	}
+	return (length);
 }
 
 char	*ft_convert_base(char *nbr, char *base_from, char *base_to)
 {
-	int		decimal;
+	long	value;
 	char	*result;
-	int		base_to_n;
-	int		sign;
+	int		n;
 	int		size;
+	int		sign;
 
-	base_to_n = sanitized_base(base_to);
-	if (sanitized_base(base_from) < 2 || base_to_n < 2)
+	n = sanitized_base(base_to);
+	if (sanitized_base(base_from) < 2 || n < 2)
 		return (NULL);
-	sign = 0;
-	decimal = ft_atoi_base(nbr, base_from);
-	if (decimal < 0)
-	{
-		sign = 1;
-		decimal = -decimal;
-	}
-	size = sizeof(*result) * (dec_to_base_len(decimal, base_to_n, 1) + sign);
-	result = (char*)malloc(size);
+	value = ft_atoi_base(nbr, base_from);
+	sign = (value < 0);
 	if (sign)
+		value = -value;
+	size = digits_in(value, n) + sign;
+	result = (char *)malloc(size + 1);
+	if (!result)
+		return (NULL);
+	result[size] = '\0';
+	if (sign)
+		result[0] = '-';
+	while (size-- > sign)
 	{
-		*result = '-';
-		result++;
+		result[size] = base_to[value % n];
+		value /= n;
 	}
-	dec_to_base(result + size - 1 - sign, base_to, base_to_n, decimal);
-	return (result - sign);
+	return (result);
 }

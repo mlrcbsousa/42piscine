@@ -19,9 +19,9 @@ void	print_correct_char(int i, int j, int x, int y)
 			(i == x - 1 && j == 0) ||
 			(i == 0 && j == y - 1))
 		ft_putchar('o');
-	else if (0 < i < x && (j == 0 || j == y - 1))
+	else if ((j == 0 || j == y - 1))
 		ft_putchar('-');
-	else if ((i == 0 || i == x - 1) && 0 < j < y)
+	else if ((i == 0 || i == x - 1))
 		ft_putchar('|');
 	else
 		ft_putchar(' ');

@@ -12,76 +12,68 @@
 
 #include <stdlib.h>
 
-int		has_char(char c, char *str)
+int	in_charset(char c, char *charset)
 {
-	while (*str)
-	{
-		if (*str++ == c)
+	while (*charset)
+		if (*charset++ == c)
 			return (1);
-	}
 	return (0);
 }
 
-int		strs_l(char *str, char *charset)
+int	count_words(char *str, char *charset)
 {
-	int	part;
-	int count;
+	int	count;
 
-	part = 1;
 	count = 0;
 	while (*str)
 	{
-		if (!has_char(*str, charset) && part)
-		{
+		while (*str && in_charset(*str, charset))
+			str++;
+		if (*str)
 			count++;
-			part = 0;
-		}
-		else if (has_char(*str, charset))
-			part = 1;
-		str++;
+		while (*str && !in_charset(*str, charset))
+			str++;
 	}
 	return (count);
 }
 
-char	*ft_strdup(char *src, char *charset)
+char	*word_dup(char *str, char *charset)
 {
-	char	*dest;
-	char	*buffer;
 	int		length;
+	char	*word;
+	int		i;
 
 	length = 0;
-	buffer = src;
-	while (*buffer && !has_char(*buffer++, charset))
+	while (str[length] && !in_charset(str[length], charset))
 		length++;
-	dest = (char*)malloc(sizeof(*src) * length);
-	buffer = dest;
-	while (*src && length-- > 0)
-		*buffer++ = *src++;
-	*buffer = '\0';
-	return (dest);
+	word = malloc(length + 1);
+	if (!word)
+		return (0);
+	i = -1;
+	while (++i < length)
+		word[i] = str[i];
+	word[i] = '\0';
+	return (word);
 }
 
 char	**ft_split(char *str, char *charset)
 {
-	char	**strs;
-	char	**tmp;
-	int		part;
+	char	**words;
+	int		i;
 
-	strs = (char**)malloc(strs_l(str, charset) * sizeof(*strs) + 1);
-	tmp = strs;
-	part = 1;
+	words = malloc(sizeof(char *) * (count_words(str, charset) + 1));
+	if (!words)
+		return (0);
+	i = 0;
 	while (*str)
 	{
-		if (!has_char(*str, charset) && part)
-		{
-			part = 0;
-			*tmp = ft_strdup(str, charset);
-			tmp++;
-		}
-		else if (has_char(*str, charset))
-			part = 1;
-		str++;
+		while (*str && in_charset(*str, charset))
+			str++;
+		if (*str)
+			words[i++] = word_dup(str, charset);
+		while (*str && !in_charset(*str, charset))
+			str++;
 	}
-	*tmp = 0;
-	return (strs);
+	words[i] = 0;
+	return (words);
 }

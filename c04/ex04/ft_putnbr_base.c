@@ -12,42 +12,48 @@
 
 #include <unistd.h>
 
-void	put_char(char c)
+int	base_length(char *base)
 {
-	write(1, &c, 1);
+	int	n;
+	int	i;
+
+	n = 0;
+	while (base[n])
+	{
+		if (base[n] == '+' || base[n] == '-')
+			return (0);
+		i = n + 1;
+		while (base[i])
+		{
+			if (base[i] == base[n])
+				return (0);
+			i++;
+		}
+		n++;
+	}
+	return (n);
 }
 
-void	dec_to_base(int nbr, char *base, int n)
+void	put_base(long nbr, char *base, int n)
 {
-	if (nbr > n - 1)
-		dec_to_base(nbr / n, base, n);
-	put_char(base[nbr % n]);
+	if (nbr >= n)
+		put_base(nbr / n, base, n);
+	write(1, &base[nbr % n], 1);
 }
 
 void	ft_putnbr_base(int nbr, char *base)
 {
-	char	*buffer;
 	int		n;
+	long	value;
 
-	n = 0;
-	while (*base != '\0' && *base != '+' && *base != '-')
+	n = base_length(base);
+	if (n < 2)
+		return ;
+	value = nbr;
+	if (value < 0)
 	{
-		buffer = base;
-		while (*buffer++)
-		{
-			if (*buffer == *base)
-				return ;
-		}
-		n++;
-		base++;
+		write(1, "-", 1);
+		value = -value;
 	}
-	if (n > 1 && *base != '+' && *base != '-')
-	{
-		if (nbr < 0)
-		{
-			nbr = -nbr;
-			put_char('-');
-		}
-		dec_to_base(nbr, base - n, n);
-	}
+	put_base(value, base, n);
 }

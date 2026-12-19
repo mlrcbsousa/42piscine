@@ -12,16 +12,9 @@
 
 #include "ft.h"
 
-void	dec_to_hex(int nbr)
+void	put_hex(int digits, long nbr)
 {
-	if (nbr > 15)
-		dec_to_hex(nbr / 16);
+	if (digits > 1)
+		put_hex(digits - 1, nbr / 16);
 	ft_putchar(HEX[nbr % 16]);
-}
-
-void	put_hex(int digits, int nbr)
-{
-	while (ft_recursive_power(16, --digits) > nbr && digits > 0)
-		ft_putchar('0');
-	dec_to_hex(nbr);
 }

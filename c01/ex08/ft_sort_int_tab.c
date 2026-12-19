@@ -12,15 +12,15 @@
 
 void	ft_sort_int_tab(int *tab, int size)
 {
-	int i;
-	int j;
-	int buffer;
+	int	i;
+	int	j;
+	int	buffer;
 
 	j = 1;
-	while (j <= size)
+	while (j < size)
 	{
 		i = 0;
-		while (i <= size - 1)
+		while (i < size - j)
 		{
 			if (tab[i] > tab[i + 1])
 			{

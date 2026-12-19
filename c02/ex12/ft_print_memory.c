@@ -12,95 +12,66 @@
 
 #include <unistd.h>
 
-void	dec_to_hex(int number, char *dest, int size)
+void	put_hex(unsigned long n, int digits)
 {
-	int		modulo;
-	int		counter;
-	char	*buffer;
+	char	c;
 
-	modulo = 0;
-	counter = 0;
-	buffer = dest;
-	while (counter < size)
-		*(dest + counter++) = '0';
-	while (number)
+	if (digits > 1)
+		put_hex(n / 16, digits - 1);
+	c = "0123456789abcdef"[n % 16];
+	write(1, &c, 1);
+}
+
+void	print_bytes(unsigned char *p, unsigned int n)
+{
+	unsigned int	i;
+
+	i = 0;
+	while (i < 16)
 	{
-		modulo = number % 16;
-		buffer = dest + counter - 1;
-		if (modulo < 10)
-			*buffer = modulo + 48;
+		if (i < n)
+			put_hex(p[i], 2);
 		else
-			*buffer = modulo + 87;
-		counter--;
-		number /= 16;
-	}
-}
-
-void	print_address(char *str)
-{
-	// no clue
-	write(1, str, 0);
-}
-
-void	print_hex(char *str, unsigned int size)
-{
-	char hex[2];
-
-	if (size)
-	{
-		dec_to_hex((int)(*str), &hex[0], 2);
-		write(1, &hex[0], 2);
-		if ((size + 1) % 2 == 0)
+			write(1, "  ", 2);
+		if (i % 2 == 1)
 			write(1, " ", 1);
-		print_hex(++str, --size);
+		i++;
 	}
 }
 
-void	print_unprintables(char *str, unsigned int size)
+void	print_chars(unsigned char *p, unsigned int n)
 {
-	if (size > 0)
+	unsigned int	i;
+
+	i = 0;
+	while (i < n)
 	{
-		if (*str >= 32 && *str <= 126)
-			write(1, str, 1);
+		if (p[i] >= 32 && p[i] <= 126)
+			write(1, p + i, 1);
 		else
 			write(1, ".", 1);
-		print_unprintables(++str, --size);
+		i++;
 	}
-}
-
-void	print_line(char *str, unsigned int size)
-{
-	if (size % 16 == 1)
-		print_address(str);
-	print_hex(str, size);
-	// padding
-	print_unprintables(str, size);	
-}
-
-void	print_chunked(char *str, unsigned int size)
-{
-	if (size > 16)
-	{
-		print_line(str, 16);
-		write(1, "\n", 1);
-		print_chunked(str + 16, size - 16);
-	}
-	else
-		print_line(str, size);
 }
 
 void	*ft_print_memory(void *addr, unsigned int size)
 {
-	print_chunked((char*)(addr), size);
+	unsigned char	*p;
+	unsigned int	n;
+
+	p = (unsigned char *)addr;
+	while (size > 0)
+	{
+		n = 16;
+		if (size < 16)
+			n = size;
+		put_hex((unsigned long)p, 16);
+		write(1, ": ", 2);
+		print_bytes(p, n);
+		print_chars(p, n);
+		write(1, "\n", 1);
+		p += n;
+		size -= n;
+	}
 	return (addr);
 }
-
-//int main()
-//{
-//	void	*addr;
-//	char string[92] = "Bonjour les ami8ches\n\n\nc est fo u\ntout\nce qu on peut faire avec\n\n\nprint_memory\n\n\n\nlol.lol\n ";
-//
-//	addr = (void*)(&string[0]);
-//	ft_print_memory(addr, 92);
-//	return (0);
-//}

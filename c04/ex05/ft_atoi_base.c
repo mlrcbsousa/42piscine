@@ -10,81 +10,68 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
-
-int	sanitized_base(char *base)
+int	is_space(char c)
 {
-	char	*buffer;
-	int		n;
+	return (c == ' ' || (c >= '\t' && c <= '\r'));
+}
+
+int	base_length(char *base)
+{
+	int	n;
+	int	i;
 
 	n = 0;
-	while (*base)
+	while (base[n])
 	{
-		if (*base == '+' || *base == '-' || *base == ' ')
+		if (base[n] == '+' || base[n] == '-' || is_space(base[n]))
 			return (0);
-		buffer = base;
-		while (*buffer++)
+		i = n + 1;
+		while (base[i])
 		{
-			if (*buffer == *base)
+			if (base[i] == base[n])
 				return (0);
+			i++;
 		}
 		n++;
-		base++;
 	}
 	return (n);
 }
 
-int	find_index(char c, char *str)
+int	index_in(char c, char *base)
 {
-	int	index;
+	int	i;
 
-	index = 0;
-	while (*str)
+	i = 0;
+	while (base[i])
 	{
-		if (c == *str)
-			return (index);
-		str++;
-		index++;
+		if (base[i] == c)
+			return (i);
+		i++;
 	}
 	return (-1);
 }
 
-int	has_char(char c, char *str)
-{
-	while (*str)
-	{
-		if (c == *str)
-			return (1);
-		str++;
-	}
-	return (0);
-}
-
 int	ft_atoi_base(char *str, char *base)
 {
-	int		sign;
-	int		number;
 	int		n;
+	int		sign;
+	long	number;
 
-	n = sanitized_base(base);
+	n = base_length(base);
 	if (n < 2)
 		return (0);
-	sign = 1;
-	number = 0;
-	while (*str)
-	{
-		if (*str == '-')
-			sign *= -1;
-		else if (has_char(*str, base))
-		{
-			while (has_char(*str, base))
-			{
-				number = n * number + find_index(*str, base);
-				str++;
-			}
-			break ;
-		}
+	while (is_space(*str))
 		str++;
+	sign = 1;
+	while (*str == '-' || *str == '+')
+		if (*str++ == '-')
+			sign = -sign;
+	number = 0;
+	while (index_in(*str, base) >= 0)
+	{
+		number = number * n + index_in(*str++, base);
+		if (number > 2147483648L)
+			number = 2147483648L;
 	}
-	return (sign * number);
+	return ((int)(sign * number));
 }
