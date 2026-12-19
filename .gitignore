@@ -65,3 +65,5 @@ website/.next/
 docs/shell0*.mdx
 docs/c[01]*.mdx
 docs/rush0*.mdx
+web/test-results/
+web/playwright-report/
