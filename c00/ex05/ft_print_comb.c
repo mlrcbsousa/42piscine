@@ -12,40 +12,31 @@
 
 #include <unistd.h>
 
-void	print_if_should(char combination[3])
+void	print_comb(char c[3])
 {
-	if (combination[0] == '7' &&
-		combination[1] == '8' &&
-		combination[2] == '9')
-	{
-		write(1, &combination[0], 3);
-	}
-	else if (combination[0] < combination[1] < combination[2] &&
-				combination[0] != combination[1] != combination[2])
-	{
-		write(1, &combination[0], 3);
+	write(1, c, 3);
+	if (c[0] != '7')
 		write(1, ", ", 2);
-	}
 }
 
 void	ft_print_comb(void)
 {
-	char	combination[3];
+	char	c[3];
 
-	combination[0] = '0';
-	while (combination[0] <= '7')
+	c[0] = '0';
+	while (c[0] <= '7')
 	{
-		combination[1] = combination[0] + 1;
-		while (combination[1] <= '8')
+		c[1] = c[0] + 1;
+		while (c[1] <= '8')
 		{
-			combination[2] = combination[1] + 1;
-			while (combination[2] <= '9')
+			c[2] = c[1] + 1;
+			while (c[2] <= '9')
 			{
-				print_if_should(combination);
-				++combination[2];
+				print_comb(c);
+				c[2]++;
 			}
-			++combination[1];
+			c[1]++;
 		}
-		++combination[0];
+		c[0]++;
 	}
 }

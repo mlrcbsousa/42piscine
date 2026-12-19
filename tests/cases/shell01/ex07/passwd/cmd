@@ -1,0 +1,4 @@
+# the script reads /etc/passwd; this run points it at a sample file
+printf "# comment\nroot:x:0:0::/root:/bin/sh\ndaemon:x:1:1::/:/bin/false\nalice:x:1000:1000::/home/alice:/bin/sh\nbob:x:1001:1001::/home/bob:/bin/sh\ncarol:x:1002:1002::/home/carol:/bin/sh\ndave:x:1003:1003::/home/dave:/bin/sh\neve:x:1004:1004::/home/eve:/bin/sh\nfrank:x:1005:1005::/home/frank:/bin/sh\n" > passwd
+sed "s#/etc/passwd#passwd#" "$EX/r_dwssap.sh" > r.sh
+FT_LINE1=1 FT_LINE2=3 sh r.sh; echo

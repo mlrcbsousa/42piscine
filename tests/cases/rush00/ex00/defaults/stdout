@@ -1,0 +1,20 @@
+rush(5, 3)
+o---o
+|   |
+o---o
+rush(5, 1)
+o---o
+rush(1, 1)
+o
+rush(1, 5)
+o
+|
+|
+|
+o
+rush(4, 4)
+o--o
+|  |
+|  |
+o--o
+rush(0, 0)

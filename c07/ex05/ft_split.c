@@ -12,100 +12,68 @@
 
 #include <stdlib.h>
 
-char	*ft_strstr(char *str, char *to_find)
+int	in_charset(char c, char *charset)
 {
-	char	*str_save;
-	char	*to_find_save;
-
-	if (*to_find == '\0')
-		return (str);
-	to_find_save = to_find;
-	while (*str != '\0')
-	{
-		if (*str != *to_find_save)
-		{
-			str++;
-			continue ;
-		}
-		str_save = str;
-		while (1)
-		{
-			if (*to_find_save == '\0')
-				return (str);
-			if (*str_save++ != *to_find_save++)
-				break ;
-		}
-		to_find_save = to_find;
-		str++;
-	}
+	while (*charset)
+		if (*charset++ == c)
+			return (1);
 	return (0);
 }
 
-int		ft_strlen(char *str)
+int	count_words(char *str, char *charset)
 {
-	int	length;
+	int	count;
 
-	length = 0;
-	while (*str++)
-		length++;
-	return (length);
-}
-
-char	*ft_strpdup(char *src, char *end)
-{
-	char	*dest;
-	char	*buffer;
-	int		length;
-
-	buffer = src;
-	length = 0;
-	while (buffer++ < end)
-		length++;
-	dest = (char*)malloc(sizeof(*src) * (length + 1));
-	if (!dest)
-		return (0);
-	buffer = dest;
-	while (src < end)
-		*buffer++ = *src++;
-	*buffer = '\0';
-	return (dest);
-}
-
-void	duplicate(char **strs, char *str, char *charset, int charset_l)
-{
-	char	*buffer;
-	char	*dup;
-
-	buffer = str;
-	while ((buffer = ft_strstr(buffer, charset)))
+	count = 0;
+	while (*str)
 	{
-		dup = ft_strpdup(str, buffer);
-		if (dup)
-			*strs++ = dup;
-		buffer += charset_l;
-		str = buffer;
+		while (*str && in_charset(*str, charset))
+			str++;
+		if (*str)
+			count++;
+		while (*str && !in_charset(*str, charset))
+			str++;
 	}
-	*strs = 0;
+	return (count);
+}
+
+char	*word_dup(char *str, char *charset)
+{
+	int		length;
+	char	*word;
+	int		i;
+
+	length = 0;
+	while (str[length] && !in_charset(str[length], charset))
+		length++;
+	word = malloc(length + 1);
+	if (!word)
+		return (0);
+	i = -1;
+	while (++i < length)
+		word[i] = str[i];
+	word[i] = '\0';
+	return (word);
 }
 
 char	**ft_split(char *str, char *charset)
 {
-	char	**strs;
-	char	*buffer;
-	int		splits;
-	int		charset_l;
+	char	**words;
+	int		i;
 
-	charset_l = ft_strlen(charset);
-	buffer = str;
-	splits = 0;
-	while ((buffer = ft_strstr(buffer, charset)))
-	{
-		buffer += charset_l;
-		splits++;
-	}
-	strs = (char**)malloc((2 + splits) * sizeof(*strs));
-	if (!strs)
+	words = malloc(sizeof(char *) * (count_words(str, charset) + 1));
+	if (!words)
 		return (0);
-	duplicate(strs, str, charset, charset_l);
-	return (strs);
+	i = 0;
+	while (*str)
+	{
+		while (*str && in_charset(*str, charset))
+			str++;
+		if (*str)
+			words[i++] = word_dup(str, charset);
+		while (*str && !in_charset(*str, charset))
+			str++;
+	}
+	words[i] = 0;
+	return (words);
 }

@@ -10,17 +10,18 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-int	prime_helper(int div, int nb)
-{
-	if (nb < 2 || (nb % div == 0 && nb != div))
-		return (0);
-	else if (nb == div || nb == 2147483647)
-		return (1);
-	else
-		return (prime_helper(div + 1, nb));
-}
-
 int	ft_is_prime(int nb)
 {
-	return (prime_helper(2, nb));
+	int	div;
+
+	if (nb < 2)
+		return (0);
+	div = 2;
+	while (div <= nb / div)
+	{
+		if (nb % div == 0)
+			return (0);
+		div++;
+	}
+	return (1);
 }

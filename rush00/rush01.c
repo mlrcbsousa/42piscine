@@ -31,8 +31,8 @@ void	print_char(int x, int y, int argv[3])
 			ft_putchar('\\');
 		else
 			ft_putchar('/');
-	else if (((0 < i < x) && (j == 0 || j == y - 1)) ||
-			((i == 0 || i == x - 1) && (0 < j < y)))
+	else if (((j == 0 || j == y - 1)) ||
+			((i == 0 || i == x - 1)))
 		ft_putchar('*');
 	else
 		ft_putchar(' ');

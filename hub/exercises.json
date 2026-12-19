@@ -1,0 +1,1278 @@
+{
+  "shell00": {
+    "title": "Shell basics",
+    "summary": "First steps in a Unix shell: files with exact contents and permissions, ls flags, git plumbing, diff and find.",
+    "exercises": {
+      "ex00": {
+        "title": "Z",
+        "about": "A file named z whose only content is the letter Z and a newline.",
+        "kind": "sh",
+        "src": [
+          "z"
+        ]
+      },
+      "ex01": {
+        "title": "testShell00",
+        "about": "A tar archive holding one file with exact permissions, size and date.",
+        "kind": "sh",
+        "src": []
+      },
+      "ex02": {
+        "title": "Oh yeah, mooore...",
+        "about": "A tar archive of files, folders, a hard link and a symbolic link, each with exact permissions.",
+        "kind": "sh",
+        "src": []
+      },
+      "ex04": {
+        "title": "midLS",
+        "about": "The ls flags that list files and folders by modification time, comma-separated, with a slash after folders.",
+        "kind": "sh",
+        "src": [
+          "midLS"
+        ]
+      },
+      "ex05": {
+        "title": "GiT commit",
+        "about": "A script that prints the ids of the last five commits of the repository.",
+        "kind": "sh",
+        "src": [
+          "git_commit.sh"
+        ]
+      },
+      "ex06": {
+        "title": "gitignore",
+        "about": "A script that lists the files git ignores in the current repository.",
+        "kind": "sh",
+        "src": [
+          "git_ignore.sh"
+        ]
+      },
+      "ex07": {
+        "title": "diff",
+        "about": "The file b that turns the given file a into b with patch, from a diff.",
+        "kind": "sh",
+        "src": [
+          "b"
+        ]
+      },
+      "ex08": {
+        "title": "clean",
+        "about": "One find command that prints and deletes editor backups (names ending in ~ or wrapped in #) in the current tree.",
+        "kind": "sh",
+        "src": [
+          "clean"
+        ]
+      },
+      "ex09": {
+        "title": "Illusions, not tricks, Michael...",
+        "about": "A magic file for file(1) that recognises files with the string 42 at byte 42.",
+        "kind": "sh",
+        "src": [
+          "ft_magic"
+        ]
+      }
+    }
+  },
+  "shell01": {
+    "title": "Shell pipelines",
+    "summary": "One-line scripts built from find, sed, awk, tr, sort and bc, driven by environment variables.",
+    "exercises": {
+      "ex01": {
+        "title": "print_groups",
+        "about": "Prints the groups of the user in FT_USER, comma-separated, with no trailing newline.",
+        "kind": "sh",
+        "src": [
+          "print_groups.sh"
+        ]
+      },
+      "ex02": {
+        "title": "find_sh",
+        "about": "Prints the name, without .sh, of every .sh file under the current folder.",
+        "kind": "sh",
+        "src": [
+          "find_sh.sh"
+        ]
+      },
+      "ex03": {
+        "title": "count_files",
+        "about": "Counts the files and folders under the current folder, itself included.",
+        "kind": "sh",
+        "src": [
+          "count_files.sh"
+        ]
+      },
+      "ex05": {
+        "title": "MaRViN",
+        "about": "A file whose name is a string of quotes, dollars and question marks, containing only 42.",
+        "kind": "sh",
+        "src": []
+      },
+      "ex06": {
+        "title": "Skip",
+        "about": "Prints every other line of ls -l, starting with the first.",
+        "kind": "sh",
+        "src": [
+          "skip.sh"
+        ]
+      },
+      "ex07": {
+        "title": "r_dwssap",
+        "about": "Every other user of /etc/passwd, reversed, sorted backwards, lines FT_LINE1 to FT_LINE2, joined with commas and a final dot.",
+        "kind": "sh",
+        "src": [
+          "r_dwssap.sh"
+        ]
+      },
+      "ex08": {
+        "title": "add_chelou",
+        "about": "Adds two numbers written in base \\'\\\"?! and prints the sum in base gtaio luSnemf, with sed, tr and bc.",
+        "kind": "sh",
+        "src": [
+          "add_chelou.sh"
+        ]
+      }
+    }
+  },
+  "c00": {
+    "title": "Output with write",
+    "summary": "Printing characters, numbers and combinations with write(2) only.",
+    "exercises": {
+      "ex00": {
+        "title": "ft_putchar",
+        "about": "Writes one character. The driver writes the first character of each argument.",
+        "kind": "fn",
+        "src": [
+          "ft_putchar.c"
+        ]
+      },
+      "ex01": {
+        "title": "ft_print_alphabet",
+        "about": "Prints a to z.",
+        "kind": "fn",
+        "src": [
+          "ft_print_alphabet.c"
+        ]
+      },
+      "ex02": {
+        "title": "ft_print_reverse_alphabet",
+        "about": "Prints z to a.",
+        "kind": "fn",
+        "src": [
+          "ft_print_reverse_alphabet.c"
+        ]
+      },
+      "ex03": {
+        "title": "ft_print_numbers",
+        "about": "Prints 0 to 9.",
+        "kind": "fn",
+        "src": [
+          "ft_print_numbers.c"
+        ]
+      },
+      "ex04": {
+        "title": "ft_is_negative",
+        "about": "Prints N for a negative number, P otherwise.",
+        "kind": "fn",
+        "src": [
+          "ft_is_negative.c"
+        ]
+      },
+      "ex05": {
+        "title": "ft_print_comb",
+        "about": "Every combination of three different digits in ascending order: 012, 013, ..., 789.",
+        "kind": "fn",
+        "src": [
+          "ft_print_comb.c"
+        ]
+      },
+      "ex06": {
+        "title": "ft_print_comb2",
+        "about": "Every pair of two-digit numbers a < b: 00 01, 00 02, ..., 98 99.",
+        "kind": "fn",
+        "src": [
+          "ft_print_comb2.c"
+        ]
+      },
+      "ex07": {
+        "title": "ft_putnbr",
+        "about": "Prints any int, INT_MIN included.",
+        "kind": "fn",
+        "src": [
+          "ft_putnbr.c"
+        ]
+      },
+      "ex08": {
+        "title": "ft_print_combn",
+        "about": "Every combination of n different ascending digits, for 0 < n < 10.",
+        "kind": "fn",
+        "src": [
+          "ft_print_combn.c"
+        ]
+      }
+    }
+  },
+  "c01": {
+    "title": "Pointers",
+    "summary": "Pointers, pointers to pointers, swapping, division through pointers and arrays of int.",
+    "exercises": {
+      "ex00": {
+        "title": "ft_ft",
+        "about": "Sets the int a pointer points to to 42.",
+        "kind": "fn",
+        "src": [
+          "ft_ft.c"
+        ]
+      },
+      "ex01": {
+        "title": "ft_ultimate_ft",
+        "about": "The same through nine levels of pointers.",
+        "kind": "fn",
+        "src": [
+          "ft_ultimate_ft.c"
+        ]
+      },
+      "ex02": {
+        "title": "ft_swap",
+        "about": "Swaps two ints through their addresses.",
+        "kind": "fn",
+        "src": [
+          "ft_swap.c"
+        ]
+      },
+      "ex03": {
+        "title": "ft_div_mod",
+        "about": "Writes a / b and a % b to two pointers.",
+        "kind": "fn",
+        "src": [
+          "ft_div_mod.c"
+        ]
+      },
+      "ex04": {
+        "title": "ft_ultimate_div_mod",
+        "about": "Replaces a with a / b and b with a % b.",
+        "kind": "fn",
+        "src": [
+          "ft_ultimate_div_mod.c"
+        ]
+      },
+      "ex05": {
+        "title": "ft_putstr",
+        "about": "Writes a string.",
+        "kind": "fn",
+        "src": [
+          "ft_putstr.c"
+        ]
+      },
+      "ex06": {
+        "title": "ft_strlen",
+        "about": "Counts the characters of a string. Checked against strlen.",
+        "kind": "fn",
+        "src": [
+          "ft_strlen.c"
+        ]
+      },
+      "ex07": {
+        "title": "ft_rev_int_tab",
+        "about": "Reverses an array of ints in place.",
+        "kind": "fn",
+        "src": [
+          "ft_rev_int_tab.c"
+        ]
+      },
+      "ex08": {
+        "title": "ft_sort_int_tab",
+        "about": "Sorts an array of ints in ascending order, in place.",
+        "kind": "fn",
+        "src": [
+          "ft_sort_int_tab.c"
+        ]
+      }
+    }
+  },
+  "c02": {
+    "title": "Strings",
+    "summary": "Copying, classifying and transforming strings, and a memory dump.",
+    "exercises": {
+      "ex00": {
+        "title": "ft_strcpy",
+        "about": "Copies a string. Checked against strcpy.",
+        "kind": "fn",
+        "src": [
+          "ft_strcpy.c"
+        ]
+      },
+      "ex01": {
+        "title": "ft_strncpy",
+        "about": "Copies at most n characters and pads with NULs. Checked byte for byte against strncpy.",
+        "kind": "fn",
+        "src": [
+          "ft_strncpy.c"
+        ]
+      },
+      "ex02": {
+        "title": "ft_str_is_alpha",
+        "about": "1 if the string holds only letters (or is empty).",
+        "kind": "fn",
+        "src": [
+          "ft_str_is_alpha.c"
+        ]
+      },
+      "ex03": {
+        "title": "ft_str_is_numeric",
+        "about": "1 if the string holds only digits (or is empty).",
+        "kind": "fn",
+        "src": [
+          "ft_str_is_numeric.c"
+        ]
+      },
+      "ex04": {
+        "title": "ft_str_is_lowercase",
+        "about": "1 if the string holds only lowercase letters (or is empty).",
+        "kind": "fn",
+        "src": [
+          "ft_str_is_lowercase.c"
+        ]
+      },
+      "ex05": {
+        "title": "ft_str_is_uppercase",
+        "about": "1 if the string holds only uppercase letters (or is empty).",
+        "kind": "fn",
+        "src": [
+          "ft_str_is_uppercase.c"
+        ]
+      },
+      "ex06": {
+        "title": "ft_str_is_printable",
+        "about": "1 if the string holds only printable characters (or is empty).",
+        "kind": "fn",
+        "src": [
+          "ft_str_is_printable.c"
+        ]
+      },
+      "ex07": {
+        "title": "ft_strupcase",
+        "about": "Upper-cases a string in place.",
+        "kind": "fn",
+        "src": [
+          "ft_strupcase.c"
+        ]
+      },
+      "ex08": {
+        "title": "ft_strlowcase",
+        "about": "Lower-cases a string in place.",
+        "kind": "fn",
+        "src": [
+          "ft_strlowcase.c"
+        ]
+      },
+      "ex09": {
+        "title": "ft_strcapitalize",
+        "about": "Capitalises the first letter of every word, where a word is a run of letters and digits, and lower-cases the rest.",
+        "kind": "fn",
+        "src": [
+          "ft_strcapitalize.c"
+        ]
+      },
+      "ex10": {
+        "title": "ft_strlcpy",
+        "about": "Copies into a buffer of a given size, always NUL-terminated, and returns the length of the source. Checked against the BSD strlcpy.",
+        "kind": "fn",
+        "src": [
+          "ft_strlcpy.c"
+        ]
+      },
+      "ex11": {
+        "title": "ft_putstr_non_printable",
+        "about": "Writes a string with every non-printable byte as a backslash and two lowercase hex digits.",
+        "kind": "fn",
+        "src": [
+          "ft_putstr_non_printable.c"
+        ]
+      },
+      "ex12": {
+        "title": "ft_print_memory",
+        "about": "A hex dump: address, 16 bytes in hex grouped by two, then the printable characters.",
+        "kind": "fn",
+        "src": [
+          "ft_print_memory.c"
+        ]
+      }
+    }
+  },
+  "c03": {
+    "title": "String comparison and search",
+    "summary": "strcmp, strcat, strstr and strlcat from scratch.",
+    "exercises": {
+      "ex00": {
+        "title": "ft_strcmp",
+        "about": "Compares two strings. The sign is checked against strcmp.",
+        "kind": "fn",
+        "src": [
+          "ft_strcmp.c"
+        ]
+      },
+      "ex01": {
+        "title": "ft_strncmp",
+        "about": "Compares at most n characters. The sign is checked against strncmp.",
+        "kind": "fn",
+        "src": [
+          "ft_strncmp.c"
+        ]
+      },
+      "ex02": {
+        "title": "ft_strcat",
+        "about": "Appends a string. Checked against strcat.",
+        "kind": "fn",
+        "src": [
+          "ft_strcat.c"
+        ]
+      },
+      "ex03": {
+        "title": "ft_strncat",
+        "about": "Appends at most n characters. Checked against strncat.",
+        "kind": "fn",
+        "src": [
+          "ft_strncat.c"
+        ]
+      },
+      "ex04": {
+        "title": "ft_strstr",
+        "about": "Finds a substring. The position is checked against strstr.",
+        "kind": "fn",
+        "src": [
+          "ft_strstr.c"
+        ]
+      },
+      "ex05": {
+        "title": "ft_strlcat",
+        "about": "Appends into a buffer of a given size and returns the length it tried to make. Checked against the BSD strlcat.",
+        "kind": "fn",
+        "src": [
+          "ft_strlcat.c"
+        ]
+      }
+    }
+  },
+  "c04": {
+    "title": "Numbers and bases",
+    "summary": "Printing and parsing ints, in base 10 and in any base given as a string of digits.",
+    "exercises": {
+      "ex00": {
+        "title": "ft_strlen",
+        "about": "Length of a string, returned this time.",
+        "kind": "fn",
+        "src": [
+          "ft_strlen.c"
+        ]
+      },
+      "ex01": {
+        "title": "ft_putstr",
+        "about": "Writes a string.",
+        "kind": "fn",
+        "src": [
+          "ft_putstr.c"
+        ]
+      },
+      "ex02": {
+        "title": "ft_putnbr",
+        "about": "Writes any int, INT_MIN included.",
+        "kind": "fn",
+        "src": [
+          "ft_putnbr.c"
+        ]
+      },
+      "ex03": {
+        "title": "ft_atoi",
+        "about": "Skips white space, reads any number of + and - signs (an odd number of - makes it negative), then digits.",
+        "kind": "fn",
+        "src": [
+          "ft_atoi.c"
+        ]
+      },
+      "ex04": {
+        "title": "ft_putnbr_base",
+        "about": "Writes an int in a base given as its digits. Invalid bases (fewer than two digits, a repeat, + or -) print nothing.",
+        "kind": "fn",
+        "src": [
+          "ft_putnbr_base.c"
+        ]
+      },
+      "ex05": {
+        "title": "ft_atoi_base",
+        "about": "Parses an int written in a given base, with leading white space and signs like ft_atoi. Invalid bases give 0.",
+        "kind": "fn",
+        "src": [
+          "ft_atoi_base.c"
+        ]
+      }
+    }
+  },
+  "c05": {
+    "title": "Recursion",
+    "summary": "Factorial, power, Fibonacci, square roots, primes and the ten queens, iteratively and recursively.",
+    "exercises": {
+      "ex00": {
+        "title": "ft_iterative_factorial",
+        "about": "n! with a loop; 0 for a negative n.",
+        "kind": "fn",
+        "src": [
+          "ft_iterative_factorial.c"
+        ]
+      },
+      "ex01": {
+        "title": "ft_recursive_factorial",
+        "about": "n! by recursion; 0 for a negative n.",
+        "kind": "fn",
+        "src": [
+          "ft_recursive_factorial.c"
+        ]
+      },
+      "ex02": {
+        "title": "ft_iterative_power",
+        "about": "nb to the power p with a loop; 0 for a negative power, and 0 to the power 0 is 1.",
+        "kind": "fn",
+        "src": [
+          "ft_iterative_power.c"
+        ]
+      },
+      "ex03": {
+        "title": "ft_recursive_power",
+        "about": "The same by recursion.",
+        "kind": "fn",
+        "src": [
+          "ft_recursive_power.c"
+        ]
+      },
+      "ex04": {
+        "title": "ft_fibonacci",
+        "about": "The nth Fibonacci number by recursion, -1 for a negative index.",
+        "kind": "fn",
+        "src": [
+          "ft_fibonacci.c"
+        ]
+      },
+      "ex05": {
+        "title": "ft_sqrt",
+        "about": "The integer square root of a perfect square, 0 otherwise.",
+        "kind": "fn",
+        "src": [
+          "ft_sqrt.c"
+        ]
+      },
+      "ex06": {
+        "title": "ft_is_prime",
+        "about": "1 if the number is prime.",
+        "kind": "fn",
+        "src": [
+          "ft_is_prime.c"
+        ]
+      },
+      "ex07": {
+        "title": "ft_find_next_prime",
+        "about": "The smallest prime greater than or equal to the number.",
+        "kind": "fn",
+        "src": [
+          "ft_find_next_prime.c"
+        ]
+      },
+      "ex08": {
+        "title": "The ten queens",
+        "about": "Prints every way to place ten queens on a 10 by 10 board with no two attacking (one line per solution, the row of the queen in each column) and returns how many there are.",
+        "kind": "fn",
+        "src": [
+          "ft_ten_queens_puzzle.c"
+        ]
+      }
+    }
+  },
+  "c06": {
+    "title": "Program arguments",
+    "summary": "Programs with main: printing the program name and its arguments, reversed and sorted.",
+    "exercises": {
+      "ex00": {
+        "title": "ft_print_program_name",
+        "about": "Prints the program's own name.",
+        "kind": "prog",
+        "src": [
+          "ft_print_program_name.c"
+        ],
+        "bin": "ft_print_program_name"
+      },
+      "ex01": {
+        "title": "ft_print_params",
+        "about": "Prints each argument on its own line.",
+        "kind": "prog",
+        "src": [
+          "ft_print_params.c"
+        ],
+        "bin": "ft_print_params"
+      },
+      "ex02": {
+        "title": "ft_rev_params",
+        "about": "Prints the arguments last to first.",
+        "kind": "prog",
+        "src": [
+          "ft_rev_params.c"
+        ],
+        "bin": "ft_rev_params"
+      },
+      "ex03": {
+        "title": "ft_sort_params",
+        "about": "Prints the arguments sorted in ASCII order.",
+        "kind": "prog",
+        "src": [
+          "ft_sort_params.c"
+        ],
+        "bin": "ft_sort_params"
+      }
+    }
+  },
+  "c07": {
+    "title": "Memory allocation",
+    "summary": "malloc and free: duplicating, ranges, joining, converting between bases and splitting.",
+    "exercises": {
+      "ex00": {
+        "title": "ft_strdup",
+        "about": "Copies a string into new memory. Checked against strdup.",
+        "kind": "fn",
+        "src": [
+          "ft_strdup.c"
+        ]
+      },
+      "ex01": {
+        "title": "ft_range",
+        "about": "An array of the ints from min to max - 1; NULL when min >= max.",
+        "kind": "fn",
+        "src": [
+          "ft_range.c"
+        ]
+      },
+      "ex02": {
+        "title": "ft_ultimate_range",
+        "about": "The same range through a pointer, returning its size (0 and NULL when min >= max).",
+        "kind": "fn",
+        "src": [
+          "ft_ultimate_range.c"
+        ]
+      },
+      "ex03": {
+        "title": "ft_strjoin",
+        "about": "Joins an array of strings with a separator into new memory; an empty string when size is 0.",
+        "kind": "fn",
+        "src": [
+          "ft_strjoin.c"
+        ]
+      },
+      "ex04": {
+        "title": "ft_convert_base",
+        "about": "Converts a number written in one base to another, as a new string; NULL for an invalid base.",
+        "kind": "fn",
+        "src": [
+          "ft_convert_base.c",
+          "ft_convert_base2.c"
+        ]
+      },
+      "ex05": {
+        "title": "ft_split",
+        "about": "Splits a string at every character of a charset into a NULL-terminated array, with no empty words.",
+        "kind": "fn",
+        "src": [
+          "ft_split.c"
+        ]
+      }
+    }
+  },
+  "c08": {
+    "title": "Headers and structs",
+    "summary": "Header files with prototypes, macros, typedefs and structs, and a struct array built from argv.",
+    "exercises": {
+      "ex00": {
+        "title": "ft.h",
+        "about": "Prototypes for five functions. The driver includes it, defines them and calls each one.",
+        "kind": "fn",
+        "src": [
+          "ft.h"
+        ]
+      },
+      "ex01": {
+        "title": "ft_boolean.h",
+        "about": "TRUE, FALSE, SUCCESS, t_bool, EVEN and the two messages, used by a given main.",
+        "kind": "fn",
+        "src": [
+          "ft_boolean.h"
+        ]
+      },
+      "ex02": {
+        "title": "ft_abs.h",
+        "about": "An ABS macro.",
+        "kind": "fn",
+        "src": [
+          "ft_abs.h"
+        ]
+      },
+      "ex03": {
+        "title": "ft_point.h",
+        "about": "A t_point struct with x and y, used by a given main.",
+        "kind": "fn",
+        "src": [
+          "ft_point.h"
+        ]
+      },
+      "ex04": {
+        "title": "ft_strs_to_tab",
+        "about": "An array of t_stock_str (size, string, copy) for each argument, ended by an element whose str is NULL.",
+        "kind": "fn",
+        "src": [
+          "ft_stock_str.h",
+          "ft_strs_to_tab.c"
+        ]
+      },
+      "ex05": {
+        "title": "ft_show_tab",
+        "about": "Prints that array: each string, its size and its copy.",
+        "kind": "fn",
+        "src": [
+          "ft_show_tab.c"
+        ],
+        "inc": [
+          "c08/ex04"
+        ]
+      }
+    }
+  },
+  "c09": {
+    "title": "Libraries and Makefiles",
+    "summary": "A static library by script and by Makefile, and ft_split.",
+    "exercises": {
+      "ex00": {
+        "title": "libft_creator.sh",
+        "about": "A script that compiles the five functions and archives them into libft.a.",
+        "kind": "sh",
+        "src": [
+          "libft_creator.sh",
+          "ft_putchar.c",
+          "ft_swap.c",
+          "ft_putstr.c",
+          "ft_strlen.c",
+          "ft_strcmp.c"
+        ]
+      },
+      "ex01": {
+        "title": "Makefile",
+        "about": "A Makefile for the same library from srcs/ and includes/, with all, clean, fclean and re.",
+        "kind": "sh",
+        "src": [
+          "Makefile",
+          "includes/ft.h",
+          "srcs/ft_putchar.c",
+          "srcs/ft_swap.c",
+          "srcs/ft_putstr.c",
+          "srcs/ft_strlen.c",
+          "srcs/ft_strcmp.c"
+        ]
+      },
+      "ex02": {
+        "title": "ft_split",
+        "about": "Splits a string at every character of a charset into a NULL-terminated array, with no empty words.",
+        "kind": "fn",
+        "src": [
+          "ft_split.c"
+        ]
+      }
+    }
+  },
+  "c10": {
+    "title": "Files: cat, tail, hexdump",
+    "summary": "open, read and close: display_file, then cat, tail -c and hexdump -C rewritten with their error messages.",
+    "exercises": {
+      "ex00": {
+        "title": "ft_display_file",
+        "about": "Prints one file, with its own messages for a missing name, too many arguments and an unreadable file.",
+        "kind": "prog",
+        "src": [
+          "main.c",
+          "includes/ft.h",
+          "srcs/ft_display_file.c",
+          "srcs/ft_putchar.c",
+          "srcs/ft_putstr.c"
+        ],
+        "inc": [
+          "c10/ex00/includes"
+        ],
+        "bin": "ft_display_file"
+      },
+      "ex01": {
+        "title": "ft_cat",
+        "about": "cat: prints each file, or standard input with no arguments, and reports errors like cat does.",
+        "kind": "prog",
+        "src": [
+          "main.c",
+          "includes/ft.h",
+          "includes/ft_boolean.h",
+          "srcs/ft_display_file.c",
+          "srcs/ft_putchar.c",
+          "srcs/ft_puterr.c",
+          "srcs/ft_putstr.c",
+          "srcs/ft_stdin.c"
+        ],
+        "inc": [
+          "c10/ex01/includes"
+        ],
+        "bin": "ft_cat"
+      },
+      "ex02": {
+        "title": "ft_tail",
+        "about": "tail -c: the last N bytes of each file, with a header per file when there are several.",
+        "kind": "prog",
+        "src": [
+          "main.c",
+          "valid.c",
+          "includes/ft.h",
+          "srcs/ft_atoi.c",
+          "srcs/ft_display_file.c",
+          "srcs/ft_putchar.c",
+          "srcs/ft_puterr.c",
+          "srcs/ft_putstr.c",
+          "srcs/ft_stdin.c"
+        ],
+        "inc": [
+          "c10/ex02/includes"
+        ],
+        "bin": "ft_tail"
+      },
+      "ex03": {
+        "title": "ft_hexdump",
+        "about": "hexdump and hexdump -C over files or standard input, as one stream: 16 bytes a line, repeated lines shown as *, the total size last.",
+        "kind": "prog",
+        "src": [
+          "main.c",
+          "hexdump.c",
+          "includes/ft.h",
+          "includes/ft_boolean.h",
+          "srcs/ft_display_file.c",
+          "srcs/ft_stdin.c",
+          "srcs/put_hex.c",
+          "srcs/ft_putchar.c",
+          "srcs/ft_puterr.c",
+          "srcs/ft_putstr.c"
+        ],
+        "inc": [
+          "c10/ex03/includes"
+        ],
+        "bin": "ft_hexdump"
+      }
+    }
+  },
+  "c11": {
+    "title": "Function pointers",
+    "summary": "Callbacks: foreach, map, any, count_if, is_sort, a calculator with a table of operations, and sorting with a comparison function.",
+    "exercises": {
+      "ex00": {
+        "title": "ft_foreach",
+        "about": "Calls a function on every element of an int array.",
+        "kind": "fn",
+        "src": [
+          "ft_foreach.c"
+        ]
+      },
+      "ex01": {
+        "title": "ft_map",
+        "about": "A new array of f applied to every element.",
+        "kind": "fn",
+        "src": [
+          "ft_map.c"
+        ]
+      },
+      "ex02": {
+        "title": "ft_any",
+        "about": "1 if f returns non-zero for any string of a NULL-terminated array.",
+        "kind": "fn",
+        "src": [
+          "ft_any.c"
+        ]
+      },
+      "ex03": {
+        "title": "ft_count_if",
+        "about": "How many strings f returns non-zero for.",
+        "kind": "fn",
+        "src": [
+          "ft_count_if.c"
+        ]
+      },
+      "ex04": {
+        "title": "ft_is_sort",
+        "about": "1 if the array is sorted by f, ascending or descending.",
+        "kind": "fn",
+        "src": [
+          "ft_is_sort.c"
+        ]
+      },
+      "ex05": {
+        "title": "do-op",
+        "about": "A calculator: do-op 42 + 21. Operators come from an array of function pointers; division and modulo by zero print a message.",
+        "kind": "prog",
+        "src": [
+          "main.c",
+          "operations.c",
+          "includes/ft.h",
+          "includes/ft_boolean.h",
+          "srcs/ft_atoi.c",
+          "srcs/ft_find_index.c",
+          "srcs/ft_putchar.c",
+          "srcs/ft_putnbr.c",
+          "srcs/ft_putstr.c"
+        ],
+        "inc": [
+          "c11/ex05/includes"
+        ],
+        "bin": "do-op"
+      },
+      "ex06": {
+        "title": "ft_sort_string_tab",
+        "about": "Sorts a NULL-terminated array of strings in ASCII order.",
+        "kind": "fn",
+        "src": [
+          "ft_sort_string_tab.c"
+        ]
+      },
+      "ex07": {
+        "title": "ft_advanced_sort_string_tab",
+        "about": "The same with a comparison function.",
+        "kind": "fn",
+        "src": [
+          "ft_advanced_sort_string_tab.c"
+        ]
+      }
+    }
+  },
+  "c12": {
+    "title": "Linked lists",
+    "summary": "A singly linked list of void pointers: building, walking, finding, removing, merging, sorting and reversing.",
+    "exercises": {
+      "ex00": {
+        "title": "ft_create_elem",
+        "about": "A new element holding data, with next set to NULL.",
+        "kind": "fn",
+        "src": [
+          "ft_list.h",
+          "ft_create_elem.c"
+        ]
+      },
+      "ex01": {
+        "title": "ft_list_push_front",
+        "about": "Adds an element at the front.",
+        "kind": "fn",
+        "src": [
+          "ft_list.h",
+          "ft_list_push_front.c",
+          "ft_create_elem.c"
+        ]
+      },
+      "ex02": {
+        "title": "ft_list_size",
+        "about": "Counts the elements.",
+        "kind": "fn",
+        "src": [
+          "ft_list.h",
+          "ft_list_size.c"
+        ]
+      },
+      "ex03": {
+        "title": "ft_list_last",
+        "about": "The last element, NULL for an empty list.",
+        "kind": "fn",
+        "src": [
+          "ft_list.h",
+          "ft_list_last.c"
+        ]
+      },
+      "ex04": {
+        "title": "ft_list_push_back",
+        "about": "Adds an element at the end.",
+        "kind": "fn",
+        "src": [
+          "ft_list.h",
+          "ft_list_push_back.c",
+          "ft_create_elem.c"
+        ]
+      },
+      "ex05": {
+        "title": "ft_list_push_strs",
+        "about": "A list of the strings, the last one first.",
+        "kind": "fn",
+        "src": [
+          "ft_list.h",
+          "ft_list_push_strs.c",
+          "ft_create_elem.c"
+        ]
+      },
+      "ex06": {
+        "title": "ft_list_clear",
+        "about": "Frees every element and its data.",
+        "kind": "fn",
+        "src": [
+          "ft_list.h",
+          "ft_list_clear.c"
+        ]
+      },
+      "ex07": {
+        "title": "ft_list_at",
+        "about": "The element at an index, NULL past the end.",
+        "kind": "fn",
+        "src": [
+          "ft_list.h",
+          "ft_list_at.c"
+        ]
+      },
+      "ex08": {
+        "title": "ft_list_reverse",
+        "about": "Reverses the list by relinking its elements.",
+        "kind": "fn",
+        "src": [
+          "ft_list.h",
+          "ft_list_reverse.c"
+        ]
+      },
+      "ex09": {
+        "title": "ft_list_foreach",
+        "about": "Calls f on every element's data.",
+        "kind": "fn",
+        "src": [
+          "ft_list.h",
+          "ft_list_foreach.c"
+        ]
+      },
+      "ex10": {
+        "title": "ft_list_foreach_if",
+        "about": "Calls f on the data equal to a reference, by a comparison function.",
+        "kind": "fn",
+        "src": [
+          "ft_list.h",
+          "ft_list_foreach_if.c"
+        ]
+      },
+      "ex11": {
+        "title": "ft_list_find",
+        "about": "The first element whose data equals a reference.",
+        "kind": "fn",
+        "src": [
+          "ft_list.h",
+          "ft_list_find.c"
+        ]
+      },
+      "ex12": {
+        "title": "ft_list_remove_if",
+        "about": "Removes and frees every element whose data equals a reference.",
+        "kind": "fn",
+        "src": [
+          "ft_list.h",
+          "ft_list_remove_if.c"
+        ]
+      },
+      "ex13": {
+        "title": "ft_list_merge",
+        "about": "Appends a second list to the first.",
+        "kind": "fn",
+        "src": [
+          "ft_list.h",
+          "ft_list_merge.c"
+        ]
+      },
+      "ex14": {
+        "title": "ft_list_sort",
+        "about": "Sorts the list by a comparison function, relinking elements.",
+        "kind": "fn",
+        "src": [
+          "ft_list.h",
+          "ft_list_sort.c"
+        ]
+      },
+      "ex15": {
+        "title": "ft_list_reverse_fun",
+        "about": "Reverses the order of the data without changing the first element's address.",
+        "kind": "fn",
+        "src": [
+          "ft_list.h",
+          "ft_list_reverse_fun.c"
+        ]
+      },
+      "ex16": {
+        "title": "ft_sorted_list_insert",
+        "about": "Inserts data into a sorted list, keeping it sorted.",
+        "kind": "fn",
+        "src": [
+          "ft_list.h",
+          "ft_sorted_list_insert.c",
+          "ft_create_elem.c"
+        ]
+      },
+      "ex17": {
+        "title": "ft_sorted_list_merge",
+        "about": "Merges the elements of a second sorted list into the first, keeping it sorted.",
+        "kind": "fn",
+        "src": [
+          "ft_list.h",
+          "ft_sorted_list_merge.c"
+        ]
+      }
+    }
+  },
+  "c13": {
+    "title": "Binary trees",
+    "summary": "A binary search tree: creating nodes, prefix, infix and suffix walks, insertion, search, height and a level-by-level walk.",
+    "exercises": {
+      "ex00": {
+        "title": "btree_create_node",
+        "about": "A new node holding an item, with no children.",
+        "kind": "fn",
+        "src": [
+          "ft_btree.h",
+          "btree_create_node.c"
+        ]
+      },
+      "ex01": {
+        "title": "btree_apply_prefix",
+        "about": "Calls f on each node, then its left subtree, then its right subtree.",
+        "kind": "fn",
+        "src": [
+          "ft_btree.h",
+          "btree_apply_prefix.c"
+        ]
+      },
+      "ex02": {
+        "title": "btree_apply_infix",
+        "about": "Left subtree, node, right subtree: sorted order in a search tree.",
+        "kind": "fn",
+        "src": [
+          "ft_btree.h",
+          "btree_apply_infix.c"
+        ]
+      },
+      "ex03": {
+        "title": "btree_apply_suffix",
+        "about": "Left subtree, right subtree, then the node.",
+        "kind": "fn",
+        "src": [
+          "ft_btree.h",
+          "btree_apply_suffix.c"
+        ]
+      },
+      "ex04": {
+        "title": "btree_insert_data",
+        "about": "Inserts an item into a search tree; equal items go right.",
+        "kind": "fn",
+        "src": [
+          "ft_btree.h",
+          "btree_insert_data.c",
+          "btree_create_node.c"
+        ]
+      },
+      "ex05": {
+        "title": "btree_search_item",
+        "about": "The first item equal to a reference, in infix order.",
+        "kind": "fn",
+        "src": [
+          "ft_btree.h",
+          "btree_search_item.c"
+        ]
+      },
+      "ex06": {
+        "title": "btree_level_count",
+        "about": "The height of the tree.",
+        "kind": "fn",
+        "src": [
+          "ft_btree.h",
+          "btree_level_count.c"
+        ]
+      },
+      "ex07": {
+        "title": "btree_apply_by_level",
+        "about": "Calls f on every node level by level, with the level and whether it is the first node of its level.",
+        "kind": "fn",
+        "src": [
+          "ft_btree.h",
+          "btree_apply_by_level.c"
+        ]
+      }
+    }
+  },
+  "rush00": {
+    "title": "Rush 00: rectangles",
+    "summary": "A weekend team project: draw an x by y rectangle in characters, in five styles.",
+    "dir": "rush00",
+    "exercises": {
+      "ex00": {
+        "title": "rush00",
+        "about": "Corners o, edges - and |.",
+        "kind": "fn",
+        "dir": "rush00",
+        "src": [
+          "rush00.c",
+          "ft_putchar.c"
+        ],
+        "driver": "rush00/rush.c"
+      },
+      "ex01": {
+        "title": "rush01",
+        "about": "Corners / and \\, edges *.",
+        "kind": "fn",
+        "dir": "rush00",
+        "src": [
+          "rush01.c",
+          "ft_putchar.c"
+        ],
+        "driver": "rush00/rush.c"
+      },
+      "ex02": {
+        "title": "rush02",
+        "about": "Corners A and C, edges B.",
+        "kind": "fn",
+        "dir": "rush00",
+        "src": [
+          "rush02.c",
+          "ft_putchar.c"
+        ],
+        "driver": "rush00/rush.c"
+      },
+      "ex03": {
+        "title": "rush03",
+        "about": "Corners A and C left to right, edges B.",
+        "kind": "fn",
+        "dir": "rush00",
+        "src": [
+          "rush03.c",
+          "ft_putchar.c"
+        ],
+        "driver": "rush00/rush.c"
+      },
+      "ex04": {
+        "title": "rush04",
+        "about": "Corners A and C on the diagonals, edges B.",
+        "kind": "fn",
+        "dir": "rush00",
+        "src": [
+          "rush04.c",
+          "ft_putchar.c"
+        ],
+        "driver": "rush00/rush.c"
+      }
+    }
+  },
+  "rush01": {
+    "title": "Rush 01: skyscrapers",
+    "summary": "A weekend team project: solve a 4 by 4 skyscraper puzzle from the 16 view clues by backtracking.",
+    "exercises": {
+      "ex00": {
+        "title": "skyscrapers",
+        "about": "Reads 16 clues (top, bottom, left, right) as one argument and prints the grid, or Error.",
+        "kind": "prog",
+        "src": [
+          "main.c",
+          "possible.c",
+          "util.c"
+        ],
+        "bin": "rush-01"
+      }
+    }
+  }
+}

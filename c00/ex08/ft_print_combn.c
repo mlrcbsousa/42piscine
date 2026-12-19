@@ -12,79 +12,28 @@
 
 #include <unistd.h>
 
-void	int_to_string(char *string, int n, int combination)
+void	print_combn(char *digits, int n, int pos, char start)
 {
-	int index;
-
-	index = n - 1;
-	while (index >= 0)
+	while (start <= '9' - (n - 1 - pos))
 	{
-		string[index] = (combination % 10) + '0';
-		combination /= 10;
-		index--;
-	}
-}
-
-void	print_if_should(int combination, int n, int max, int counter)
-{
-	char	string[n];
-	int		print;
-	int		print_i;
-
-	int_to_string(&string[0], n, combination);
-	print_i = 0;
-	print = 0;
-	while (print_i < n - 1)
-	{
-		if (string[print_i] < string[print_i + 1])
+		digits[pos] = start;
+		if (pos == n - 1)
 		{
-			print++;
+			write(1, digits, n);
+			if (digits[0] != '9' - n + 1)
+				write(1, ", ", 2);
 		}
-		print_i++;
+		else
+			print_combn(digits, n, pos + 1, start + 1);
+		start++;
 	}
-	if (counter == max)
-	{
-		write(1, &string[0], n);
-	}
-	else if (print == n - 1)
-	{
-		write(1, &string[0], n);
-		write(1, ", ", 2);
-	}
-}
-
-int		max_number(int n)
-{
-	int		max_n;
-	int		max_i;
-	int		max_d;
-	int		max;
-
-	max_n = n - 1;
-	max_i = 0;
-	max = 0;
-	while (max_i < n)
-	{
-		max_d = 9 - max_n;
-		max = 10 * max + (9 - max_n);
-		max_i++;
-		max_n--;
-	}
-	return (max);
 }
 
 void	ft_print_combn(int n)
 {
-	int		counter;
-	int		combination;
-	int		max;
+	char	digits[10];
 
-	max = max_number(n);
-	counter = 0;
-	while (counter <= max)
-	{
-		combination = counter;
-		print_if_should(combination, n, max, counter);
-		counter++;
-	}
+	if (n < 1 || n > 9)
+		return ;
+	print_combn(digits, n, 0, '0');
 }

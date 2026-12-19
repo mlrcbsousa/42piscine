@@ -1,0 +1,7 @@
+"Hello world", "world" -> at 6: "world" (ok)
+"Hello world", "o" -> at 4: "o world" (ok)
+"aaab", "aab" -> at 1: "aab" (ok)
+"abc", "" -> at 0: "abc" (ok)
+"", "" -> at 0: "" (ok)
+"abc", "abcd" -> NULL (ok)
+"abc", "x" -> NULL (ok)

@@ -10,129 +10,69 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
 #include <unistd.h>
 
-void	ft_putstr(char *str)
+int	safe(int *rows, int col, int row)
 {
-	while (*str)
-		write(1, str++, 1);
-}
+	int	c;
+	int	d;
 
-void	build(int grid[10][10])
-{
-	int	x;
-	int	y;
-
-	y = 0;
-	while (y < 10)
+	c = 0;
+	while (c < col)
 	{
-		x = 0;
-		while (x < 10)
-		{
-			grid[x][y] = 0;
-			x++;
-		}
-		y++;
-	}
-}
-
-void	print(int grid[10][10])
-{
-	int	x;
-	int	y;
-
-	y = 0;
-	while (y < 10)
-	{
-		x = 0;
-		while (x < 10)
-		{
-			printf("%d, ", grid[x][y]);
-			x++;
-		}
-		printf("\n");
-		y++;
-	}
-}
-
-int		find_in_y(int grid[10][10], int x)
-{
-	int	i;
-
-	i = 0;
-	while (i < 10)
-	{
-		if (grid[x][i])
-		{
-			return (i);
-			break ;
-		}
-		i++;
-	}
-	return (-1);
-}
-
-int		possible(int grid[10][10], int x, int y)
-{
-	int	i;
-	int	found;
-
-	i = 0;
-	while (i < 10)
-	{
-		found = find_in_y(grid, i);
-
-		int	ytemp = x - i;
-		int xtemp = y - found;
-		if (xtemp < 0)
-			xtemp = -xtemp;
-		if (ytemp < 0)
-			ytemp = -ytemp;
-
-		if (y == found || ytemp == xtemp)
+		d = rows[c] - row;
+		if (d < 0)
+			d = -d;
+		if (rows[c] == row || d == col - c)
 			return (0);
-		i++;
+		c++;
 	}
 	return (1);
 }
 
-void	solve(int grid[10][10], int x, int *solutions)
+void	print_solution(int *rows)
 {
-	int	i;
+	char	line[11];
+	int		c;
 
-	if (x < 10)
+	c = 0;
+	while (c < 10)
 	{
-		i = 0;
-		while (i < 10)
-		{
-			if (possible(grid, x, i))
-			{
-				grid[x][i] = 1;
-				solve(grid, x + 1, solutions);
-				grid[x][i] = 0;
-			}
-			i++;
-		}
+		line[c] = rows[c] + '0';
+		c++;
 	}
-	else
-		(*solutions)++;
-		print(grid);
+	line[10] = '\n';
+	write(1, line, 11);
+}
+
+void	solve(int *rows, int col, int *count)
+{
+	int	row;
+
+	if (col == 10)
+	{
+		print_solution(rows);
+		(*count)++;
+		return ;
+	}
+	row = 0;
+	while (row < 10)
+	{
+		if (safe(rows, col, row))
+		{
+			rows[col] = row;
+			solve(rows, col + 1, count);
+		}
+		row++;
+	}
 }
 
 int	ft_ten_queens_puzzle(void)
 {
-	int		grid[10][10];
-	int		solutions;
+	int	rows[10];
+	int	count;
 
-	solutions = 0;
-	build(grid);
-	solve(grid, 0, &solutions);
-	return (solutions);
-}
-
-int	main(void)
-{
-	printf("\n%d\n", ft_ten_queens_puzzle());
-	return (0);
+	count = 0;
+	solve(rows, 0, &count);
+	return (count);
 }

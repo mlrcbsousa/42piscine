@@ -1,0 +1,5 @@
+export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_AUTHOR_NAME=me GIT_AUTHOR_EMAIL=me@example.com GIT_COMMITTER_NAME=me GIT_COMMITTER_EMAIL=me@example.com GIT_AUTHOR_DATE="2021-01-06T12:00:00Z" GIT_COMMITTER_DATE="2021-01-06T12:00:00Z"
+git init -q .
+for i in 1 2 3 4 5 6; do git commit -q --allow-empty -m "commit $i"; done
+sh "$EX/git_commit.sh"
+echo; git log --format="%s" -n5

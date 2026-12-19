@@ -1,0 +1,4 @@
+"hello", 3 -> hel# (ok)
+"hi", 6 -> hi\0\0\0\0# (ok)
+"", 4 -> \0\0\0\0# (ok)
+"exact", 5 -> exact# (ok)

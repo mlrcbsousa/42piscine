@@ -15,12 +15,12 @@
 void	ft_stdin(t_app *self)
 {
 	int		size;
-	char	buf[80];
+	char	buf[BUF_SIZE];
 
-	while ((size = read(STDIN, buf, 80)))
+	size = read(STDIN, buf, BUF_SIZE);
+	while (size > 0)
 	{
-	//	buf[size] = 0;
-		if (size == 80)
-			hexdump(self, buf);
+		feed(self, buf, size);
+		size = read(STDIN, buf, BUF_SIZE);
 	}
 }

@@ -1,0 +1,1 @@
+FT_USER=root sh "$EX/print_groups.sh"; echo "|"

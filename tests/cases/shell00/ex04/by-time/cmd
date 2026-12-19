@@ -1,0 +1,6 @@
+cat "$EX/midLS"
+# -U sorts by creation time on macOS; GNU ls has no such sort, so this run uses -tpm
+mkdir older; touch -d 2021-01-01 older
+touch -d 2021-01-02 middle.txt
+touch -d 2021-01-03 newest.c
+ls -tpm

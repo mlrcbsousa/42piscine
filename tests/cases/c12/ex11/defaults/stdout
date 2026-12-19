@@ -1,0 +1,3 @@
+[a, b, c, d]
+find c -> found, then more
+find zz -> NULL

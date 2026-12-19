@@ -1,0 +1,54 @@
+---
+title: Testing
+description: "How every exercise is checked: test drivers for function exercises, recorded runs with arguments, input and files, under AddressSanitizer, LeakSanitizer and UBSan."
+---
+
+`tests/run.mjs` builds every exercise with
+
+```bash
+-Wall -Wextra -Werror -std=gnu17 -g -fsanitize=address,undefined -fno-sanitize-recover=all
+```
+
+then runs each recorded case in an empty folder and compares:
+
+- **standard output**, after addresses (`0x` and six or more hex digits) become `0xADDRESS`, and after the case's own `filter`;
+- **standard error**, which must match exactly, so any sanitizer report or leak fails the case;
+- **the exit code**.
+
+## Test drivers
+
+Most exercises are a function with no `main`. Each one gets a driver, `tests/drivers/<module>/<exercise>.c`, which is its `main`: it calls the function with every command-line argument, or with built-in examples when there are none, and prints the result. Where the C library has the same function (`strlen`, `strncpy`, `strcmp`, `strstr`, `strdup`, BSD `strlcpy` and `strlcat`), the driver prints `ok` or `DIFFERS` after comparing the two, and a `DIFFERS` anywhere fails the case. The list and tree drivers free everything they build, so LeakSanitizer checks the exercises that free memory.
+
+The runner shows each driver as a **test driver** tab next to the exercise's own files. To try your own values, build an exercise with its driver and pass them as arguments.
+
+## Shell exercises
+
+Shell exercises run their case's `cmd` with bash in a fresh folder: it creates the files the script works on, runs the script and prints what it changed. `$EX` is the exercise's folder. A git exercise makes its own repository with fixed dates, so commit ids are the same on every run.
+
+## A case
+
+A case is a folder `tests/cases/<module>/<exercise>/<name>/`:
+
+| File | Meaning |
+| --- | --- |
+| `args` | arguments, one per line |
+| `stdin` | input fed to the program |
+| `files/` | files copied into the working folder first |
+| `cmd` | shell exercises: the bash script to run |
+| `filter` | `sed` script applied to the output (the address column of `ft_print_memory`) |
+| `stdout` | the expected output |
+| `stderr.expected` | the expected error output, if any |
+| `status` | the expected exit code, if not 0 |
+
+```bash
+make test                          # every exercise
+node tests/run.mjs c02 c10/ex03    # some modules or exercises
+node tests/run.mjs --update c02    # record again after a change, then read the diff
+CC=clang node tests/run.mjs        # another compiler
+```
+
+`--update` refuses to record a run whose error output holds a sanitizer report, so a leak can never become the expected result.
+
+## CI
+
+Every push runs `tests/run.mjs` with `gcc` and `clang`. The docs workflow builds this site and the runner and tests them with Playwright, on desktop and phone sizes.

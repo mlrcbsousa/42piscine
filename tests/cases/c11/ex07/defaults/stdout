@@ -1,0 +1,3 @@
+strcmp:    Apple, banana, fig, kiwi, pear
+reverse:   pear, kiwi, fig, banana, Apple
+by length: fig, pear, kiwi, Apple, banana

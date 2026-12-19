@@ -16,11 +16,8 @@ SRCS	= ${SRCDIR}/ft_putchar.c \
 	  		${SRCDIR}/ft_puterr.c \
 	  		${SRCDIR}/ft_display_file.c \
 	  		${SRCDIR}/ft_stdin.c \
-	  		${SRCDIR}/ft_recursive_power.c \
 	  		${SRCDIR}/put_hex.c \
-	  		${SRCDIR}/put_printables.c \
 	  		hexdump.c \
-	  		builders.c \
 	  		main.c
 OBJS	= ${SRCS:.c=.o}
 

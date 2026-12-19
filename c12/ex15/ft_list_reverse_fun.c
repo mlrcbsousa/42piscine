@@ -12,40 +12,33 @@
 
 #include "ft_list.h"
 
-void	ft_swap(t_list *a, t_list *b)
+t_list	*ft_list_at(t_list *begin_list, unsigned int nbr)
 {
-	t_list	tmp;
-
-	tmp = *a;
-	*a = *b;
-	*b = tmp;
+	while (begin_list && nbr--)
+		begin_list = begin_list->next;
+	return (begin_list);
 }
 
 void	ft_list_reverse_fun(t_list *begin_list)
 {
-	t_list	*curr;
-	t_list	*prev;
-	t_list	*next;
-	t_list	*tail;
+	int		size;
+	int		i;
+	t_list	*a;
+	t_list	*b;
+	void	*tmp;
 
-	if (!begin_list || !begin_list->next)
-		return ;
-	tail = begin_list->next;
-	while (tail->next)
-		tail = tail->next;
-	ft_swap(begin_list, tail);
-	curr = tail;
-	prev = 0;
-	next = curr->next;
-	curr->next = prev;
-	prev = curr;
-	curr = next;
-	while (curr->next != tail)
+	size = 0;
+	a = begin_list;
+	while (a && ++size)
+		a = a->next;
+	i = 0;
+	while (i < size / 2)
 	{
-		next = curr->next;
-		curr->next = prev;
-		prev = curr;
-		curr = next;
+		a = ft_list_at(begin_list, i);
+		b = ft_list_at(begin_list, size - 1 - i);
+		tmp = a->data;
+		a->data = b->data;
+		b->data = tmp;
+		i++;
 	}
-	begin_list->next = curr;
 }

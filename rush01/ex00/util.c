@@ -33,13 +33,13 @@ int		valid(char *input)
 	while (*input)
 	{
 		if ((counter % 2 == 0 && *input != ' ')
-				|| (counter % 2 == 1 && *input < '1' && *input > '4')
+				|| (counter % 2 == 1 && (*input < '1' || *input > '4'))
 				|| counter > 31)
 			return (0);
 		input++;
 		counter++;
 	}
-	return (1);
+	return (counter == 32);
 }
 
 void	build(char *input)

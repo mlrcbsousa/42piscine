@@ -12,27 +12,24 @@
 
 unsigned int	ft_strlcat(char *dest, char *src, unsigned int size)
 {
-	unsigned int	dest_size;
-	unsigned int	total_size;
+	unsigned int	dest_len;
+	unsigned int	src_len;
+	unsigned int	i;
 
-	dest_size = 0;
-	while (*dest != '\0')
+	dest_len = 0;
+	while (dest_len < size && dest[dest_len])
+		dest_len++;
+	src_len = 0;
+	while (src[src_len])
+		src_len++;
+	if (dest_len == size)
+		return (size + src_len);
+	i = 0;
+	while (src[i] && dest_len + i < size - 1)
 	{
-		dest++;
-		dest_size++;
+		dest[dest_len + i] = src[i];
+		i++;
 	}
-	total_size = dest_size;
-	while (*src != '\0')
-	{
-		if ((int)(size) - (int)(total_size) > 1)
-		{
-			*dest = *src;
-			dest++;
-		}
-		total_size++;
-		src++;
-	}
-	if (size && size >= dest_size)
-		*dest = '\0';
-	return (total_size);
+	dest[dest_len + i] = '\0';
+	return (dest_len + src_len);
 }

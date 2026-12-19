@@ -1,0 +1,3 @@
+for f in a b c d e; do echo "$f" > "$f"; done
+# permissions, size and name of every other line of ls -l (owners and dates vary)
+sh "$EX/skip.sh" | awk 'NR == 1 {print "total"; next} {print $1, $5, $NF}'

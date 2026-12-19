@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+
+/*
+ * manuel.software design system on Fumadocs.
+ * Tokens from the Design System artifact (project/tokens.json), the same
+ * values as manuel.software's src/app/globals.css. Light is primary.
+ * Rules: one hue (azulejo cobalt), hairlines not cards, no shadows or
+ * gradients, 6px radius on buttons and inputs only, Host Grotesk for words,
+ * JetBrains Mono (10–12px) for paths and meta.
+ */
+
+@theme {
+  --font-sans: var(--font-host), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --color-fd-background: #f4f4f1;
+  --color-fd-foreground: #0a0a0b;
+  --color-fd-muted: #ebebe6;
+  --color-fd-muted-foreground: #55555e;
+  --color-fd-popover: #ffffff;
+  --color-fd-popover-foreground: #0a0a0b;
+  --color-fd-card: #f4f4f1;
+  --color-fd-card-foreground: #0a0a0b;
+  --color-fd-border: #dcdcd6;
+  --color-fd-primary: #1d3fd8;
+  --color-fd-primary-foreground: #f4f4f1;
+  --color-fd-secondary: #ebebe6;
+  --color-fd-secondary-foreground: #0a0a0b;
+  --color-fd-accent: #ebebe6;
+  --color-fd-accent-foreground: #0a0a0b;
+  --color-fd-ring: #0a0a0b;
+  --color-fd-overlay: rgba(10, 10, 11, .2);
+}
+
+.dark {
+  --color-fd-background: #0a0a0b;
+  --color-fd-foreground: #f2f2f0;
+  --color-fd-muted: #141417;
+  --color-fd-muted-foreground: #a1a1a8;
+  --color-fd-popover: #141417;
+  --color-fd-popover-foreground: #f2f2f0;
+  --color-fd-card: #0a0a0b;
+  --color-fd-card-foreground: #f2f2f0;
+  --color-fd-border: #222226;
+  --color-fd-primary: #7b93ff;
+  --color-fd-primary-foreground: #0a0a0b;
+  --color-fd-secondary: #141417;
+  --color-fd-secondary-foreground: #f2f2f0;
+  --color-fd-accent: #141417;
+  --color-fd-accent-foreground: #f2f2f0;
+  --color-fd-ring: #f2f2f0;
+}
+.dark #nd-sidebar {
+  --color-fd-muted: #141417;
+  --color-fd-secondary: #141417;
+  --color-fd-muted-foreground: #a1a1a8;
+}
+
+:root {
+  --ms-accent: #1d3fd8;
+  --ms-accent-fg: #f4f4f1;
+  --ms-faint: #696970;
+  --ms-input: #8c8c93;
+  --ms-btn2-border: rgba(10, 10, 11, .25);
+  --ms-btn2-fill: rgba(244, 244, 241, .6);
+}
+.dark {
+  --ms-accent: #7b93ff;
+  --ms-accent-fg: #0a0a0b;
+  --ms-faint: #85858d;
+  --ms-input: #62626a;
+  --ms-btn2-border: rgba(255, 255, 255, .3);
+  --ms-btn2-fill: rgba(10, 10, 11, .55);
+}
+
+html { scrollbar-gutter: stable; }
+html > body[data-scroll-locked] { margin-right: 0 !important; --removed-body-scroll-bar-size: 0px !important; }
+body { font-family: var(--font-sans); font-size: 15px; -webkit-font-smoothing: antialiased; }
+
+/* Square everything; 6px only on buttons and inputs. No shadows. */
+* { box-shadow: none !important; }
+*:not(button):not(input):not(textarea):not(.ms-btn):not(kbd) { border-radius: 0 !important; }
+button, input, .ms-btn { border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--color-fd-ring); outline-offset: 2px; }
+
+/* Headings: big grotesque, tight */
+.prose :where(h1, h2, h3, h4) { font-weight: 600; color: var(--color-fd-foreground); }
+.prose :where(h2) { font-size: clamp(26px, 2.6vw, 36px); line-height: .98; letter-spacing: -.04em; text-wrap: balance; margin-top: 1.6em; padding-top: .9em; border-top: 1px solid var(--color-fd-border); }
+.prose :where(h3) { font-size: 22px; line-height: 1.2; letter-spacing: -.02em; }
+.prose :where(p, li) { text-wrap: pretty; }
+.prose :where(a):not(.ms-btn) { color: var(--ms-accent); text-decoration: none; }
+.prose :where(h1, h2, h3, h4) a, .prose :where(h1, h2, h3, h4) a:hover { color: inherit !important; opacity: 1; }
+.prose :where(a):not(.ms-btn):hover { opacity: .65; }
+#nd-page > h1, article > h1, h1.text-\[1\.75em\] { font-size: clamp(36px, 4.6vw, 64px) !important; line-height: .95; letter-spacing: -.05em; font-weight: 600; }
+
+/* Mono for code and meta, 10–12px for labels */
+code, kbd, pre { font-family: var(--font-mono); }
+#nd-toc h3, #nd-toc p:first-child { font-family: var(--font-mono); font-size: 11px; font-weight: 400; text-transform: lowercase; color: var(--ms-faint); }
+
+/* Brand pieces */
+.ms-nav-title { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.02em; }
+.ms-nav-title__path { font-family: var(--font-mono); font-size: 12px; font-weight: 400; color: var(--color-fd-muted-foreground); letter-spacing: 0; }
+.ms-logo__mark { height: 24px; width: auto; flex: none; display: block; }
+.ms-logo__ink { fill: var(--color-fd-foreground); }
+.ms-logo__box { fill: none; stroke: var(--color-fd-foreground); }
+.ms-logo__cursor { fill: var(--ms-accent); }
+.ms-label { font-family: var(--font-mono); font-size: 11px; line-height: 1.6; color: var(--color-fd-muted-foreground); }
+.ms-label__root { color: var(--ms-accent); }
+
+.ms-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; line-height: 1.2; padding: 12px 18px; text-decoration: none !important; white-space: nowrap; }
+.ms-btn--primary { background: var(--ms-accent); color: var(--ms-accent-fg) !important; }
+.ms-btn--secondary { background: var(--ms-btn2-fill); color: var(--color-fd-foreground) !important; border: 1px solid var(--ms-btn2-border); font-weight: 500; }
+.ms-btn:hover { opacity: .65; }
+
+/* Home hero on the φ grid (1.618 : 1), hairlines not cards */
+.ms-hero { display: grid; grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr); margin: 0; }
+.ms-hero__text { display: flex; flex-direction: column; gap: 20px; padding: 48px 24px 48px 0; border-right: 1px solid var(--color-fd-border); }
+.ms-hero__visual { margin: 0; padding: 24px 0 24px 24px; display: flex; align-items: center; }
+.ms-hero__visual img { width: 100%; height: auto; display: block; border: 1px solid var(--color-fd-border); }
+.ms-display { font-size: clamp(44px, 6vw, 96px); line-height: .92; letter-spacing: -.05em; font-weight: 600; margin: 0; }
+.ms-lead { font-size: 17px; color: var(--color-fd-muted-foreground); max-width: 46ch; margin: 0; }
+.ms-hero__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+@media (max-width: 768px) {
+  .ms-hero { grid-template-columns: minmax(0, 1fr); }
+  .ms-hero__text { border-right: 0; border-bottom: 1px solid var(--color-fd-border); padding-right: 0; }
+  .ms-hero__visual { padding-left: 0; }
+}
+
+.ms-spec { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border-top: 1px solid var(--color-fd-border); border-bottom: 1px solid var(--color-fd-border); margin: 0 0 2rem; }
+.ms-spec div { padding: 12px 16px 12px 0; }
+.ms-spec dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ms-faint); }
+.ms-spec dd { margin: 4px 0 0; font-size: 15px; }
+
+.ms-diagram { margin: 1.5rem 0; display: flex; justify-content: center; overflow-x: auto; border: 1px solid var(--color-fd-border); padding: 16px; }
+.ms-diagram svg { max-width: 100%; height: auto; }
+.ms-diagram--loading { font-family: var(--font-mono); font-size: 11px; color: var(--ms-faint); padding: 48px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.ms-edit { font-family: var(--font-mono); font-size: 11px; color: var(--ms-faint); text-decoration: none; margin-top: 2rem; display: inline-block; } .ms-edit:hover { opacity: .65; }
+
+/* Sidebar: active item in ink on the quiet fill, no cobalt tint */
+#nd-sidebar a[data-active="true"] { background: var(--color-fd-muted); color: var(--color-fd-foreground); font-weight: 500; }

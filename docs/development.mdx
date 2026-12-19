@@ -1,0 +1,47 @@
+---
+title: Development
+description: "How the site is built: Make targets, collecting the exercises, the runner and the docs site, and their Playwright tests."
+---
+
+## Make targets
+
+```bash
+make test       # tests/run.mjs: recorded runs under sanitizers
+make hub        # collect every exercise into the runner and the docs pages
+make web        # the runner in web/dist
+make docs       # this site in site/, runner at /demo/
+make e2e        # Playwright on the built site
+make help       # all targets
+```
+
+## How it is built
+
+`hub/exercises.json` lists every exercise: its title, a one-line description, its kind (`fn` for a function with a test driver, `prog` for a program with its own `main`, `sh` for shell) and its files. `hub/exercises.mjs` turns that into build steps, shared by the tests and the collector.
+
+`hub/collect.mjs` reads each exercise's files without the file header, its driver and its recorded cases, and writes:
+
+- `web/src/data.gen.json`, bundled into the runner;
+- `docs/<module>.mdx`, one page per module with two sample runs per exercise.
+
+## The runner
+
+`web/` is one TypeScript file bundled with esbuild into a single HTML page. It builds every node with `textContent`, so program output and source are never parsed as HTML. The address in the bar keeps the module, exercise and run (`#c04/ex05/defaults`), so a link opens the same view.
+
+Shell exercises show the commands of their recorded run.
+
+## Tests
+
+`web/e2e/` holds the Playwright tests: every docs page renders and its internal links resolve, link-preview tags, no sideways scrolling and 16px fields on phones, and the runner (every exercise present, replaying a run, the address in the bar, source tabs).
+
+## Layout
+
+```text
+shell00/ … c13/ rush00/ rush01/   the exercises, as written in the bootcamp (plus bug fixes)
+tests/run.mjs                     recorded-run checker
+tests/drivers/                    main() for every function exercise
+tests/cases/                      recorded runs
+hub/                              exercises.json and collect.mjs
+web/                              the runner
+website/                          the docs site (Fumadocs)
+docs/                             pages; the module pages are generated
+```

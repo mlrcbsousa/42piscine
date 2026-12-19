@@ -1,0 +1,2 @@
+# permissions, size, date and name of the archived file
+tar -tvf "$EX/testShell00.tar" | awk '{print $1, $3, $4, $5, $6}'

@@ -1,0 +1,112 @@
+name: Docs and demo
+
+# Builds the Fumadocs site with the runner at /demo/ (recorded runs), tests
+# both with Playwright, deploys main to GitHub Pages, then tests the live site and checks
+# that it serves the commit that was just deployed.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# GitHub Pages paths are case-sensitive and follow the repo name, so the base
+# path and canonical URL come from it (a rename then needs no code change).
+env:
+  DOCS_BASE_PATH: /${{ github.event.repository.name }}
+  SITE_URL_CANONICAL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build site
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # git describe for the version stamp
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            web/package-lock.json
+            website/package-lock.json
+      - name: Build docs + demo into site/
+        env:
+          SITE_URL: ${{ env.SITE_URL_CANONICAL }}
+        run: make docs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/
+
+  e2e:
+    name: Playwright (built site)
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site/
+      - working-directory: web
+        run: npm ci && npx playwright install --with-deps chromium
+      - working-directory: web
+        run: npx playwright test
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: web/playwright-report/
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [build, e2e]
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  live:
+    name: Playwright (live site)
+    needs: deploy
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - working-directory: web
+        run: npm ci && npx playwright install --with-deps chromium
+      - working-directory: web
+        env:
+          SITE_URL: ${{ needs.deploy.outputs.url }}
+          EXPECT_SHA: ${{ github.sha }}
+        run: npx playwright test

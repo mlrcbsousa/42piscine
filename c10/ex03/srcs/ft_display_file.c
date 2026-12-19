@@ -14,39 +14,34 @@
 
 void	put_errno(t_app *self, char *filepath)
 {
-	if (!errno)
-		return ;
 	ft_puterr(basename(self->name));
 	ft_puterr(": ");
 	ft_puterr(filepath);
 	ft_puterr(": ");
 	ft_puterr(strerror(errno));
 	ft_puterr("\n");
-	if (!self->error)
-		self->error = true;
+	self->error = true;
 }
 
 void	ft_display_file(t_app *self, char *filepath)
 {
 	int		size;
 	int		fd;
-	char	buf[BUF_SIZE + 1];
+	char	buf[BUF_SIZE];
 
-	if ((fd = open(filepath, O_RDONLY)) == -1)
+	fd = open(filepath, O_RDONLY);
+	if (fd == -1)
 	{
 		put_errno(self, filepath);
 		return ;
 	}
-	while ((size = read(fd, buf, BUF_SIZE)))
+	size = read(fd, buf, BUF_SIZE);
+	while (size > 0)
 	{
-		if (size == -1)
-		{
-			put_errno(self, filepath);
-			break ;
-		}
-		buf[size] = 0;
-		hexdump(self, buf);
+		feed(self, buf, size);
+		size = read(fd, buf, BUF_SIZE);
 	}
-	if (close(fd) == -1)
+	if (size == -1)
 		put_errno(self, filepath);
+	close(fd);
 }

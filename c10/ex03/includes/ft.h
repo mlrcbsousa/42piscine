@@ -20,9 +20,6 @@
 # include <string.h>
 # include "ft_boolean.h"
 
-/*
-** 2^14 + 2^13 + 2^12
-*/
 # define BUF_SIZE 28672
 
 # define STDIN 0
@@ -31,17 +28,21 @@
 
 # define HEX "0123456789abcdef"
 
+/*
+** One stream across every file: a line is printed once it has 16 bytes, and
+** a line equal to the one before it is printed as a single "*".
+*/
 struct	s_app
 {
-	char	*name;
-	char	**paths;
-	int		count;
-	int		count_d;
-	t_bool	cflag;
-	t_bool	nofile;
-	t_bool	error;
-	void	(*body)(char *, int);
-	void	(*fill)(char *, int);
+	char			*name;
+	t_bool			cflag;
+	t_bool			error;
+	long			offset;
+	unsigned char	line[16];
+	int				len;
+	unsigned char	prev[16];
+	t_bool			have_prev;
+	t_bool			starred;
 };
 
 typedef struct s_app	t_app;
@@ -51,16 +52,9 @@ void	ft_putstr(char *str);
 void	ft_puterr(char *err);
 void	ft_display_file(t_app *self, char *filepath);
 void	ft_stdin(t_app *self);
-long	ft_recursive_power(int nb, int power);
-
-t_bool	is_c_flag(char *flag);
-void	hexdump(t_app *self, char *buf);
-void	put_printables(char *str);
-void	put_hex(int digits, int nbr);
-
-void	body_(char *buf, int counter);
-void	body_c(char *buf, int counter);
-void	fill_(char *buf, int counter);
-void	fill_c(char *buf, int counter);
+void	put_hex(int digits, long nbr);
+void	feed(t_app *self, char *buf, int size);
+void	finish(t_app *self);
+void	print_line(t_app *self);
 
 #endif

@@ -31,9 +31,9 @@ void	print_char(int x, int y, int l[3])
 		else if ((l[2] > 0 && l[3] > 0) || (l[2] > 0 && l[3] < 0))
 			cha = 'C';
 	}
-	else if ((1 <= l[1] <= y - 1 && (l[0] == 0 || l[0] == x - 1)))
+	else if (((l[0] == 0 || l[0] == x - 1)))
 		cha = 'B';
-	else if (1 <= l[0] < x - 1 && (l[1] == 0 || l[1] == y - 1))
+	else if ((l[1] == 0 || l[1] == y - 1))
 		cha = 'B';
 	else
 		cha = ' ';

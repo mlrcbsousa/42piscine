@@ -1,0 +1,6 @@
+at 0 -> a
+at 1 -> b
+at 2 -> c
+at 3 -> NULL
+at 4 -> NULL
+empty list, at 0 -> NULL
