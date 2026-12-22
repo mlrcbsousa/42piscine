@@ -1,6 +1,20 @@
 "use client";
 import { useEffect, useId, useState } from "react";
 import { useTheme } from "next-themes";
+import { color } from "@manuel-software/tokens";
+
+type Palette = (typeof color)["light"] | (typeof color)["dark"];
+
+// Diagram colours from the shared tokens: popover boxes, input-grey borders.
+const diagramTheme = (c: Palette) => ({
+  background: c.background,
+  primaryColor: c.popover,
+  primaryTextColor: c.foreground,
+  primaryBorderColor: c.input,
+  lineColor: c["muted-foreground"],
+  secondaryColor: c.secondary,
+  tertiaryColor: c.background,
+});
 
 // Renders a mermaid diagram on the client, in the design system's neutrals.
 export function Mermaid({ chart }: { chart: string }) {
@@ -18,9 +32,7 @@ export function Mermaid({ chart }: { chart: string }) {
         theme: "base",
         fontFamily: getComputedStyle(document.body).fontFamily,
         flowchart: { wrappingWidth: 240, padding: 12 },
-        themeVariables: dark
-          ? { background: "#0a0a0b", primaryColor: "#141417", primaryTextColor: "#f2f2f0", primaryBorderColor: "#62626a", lineColor: "#a1a1a8", secondaryColor: "#141417", tertiaryColor: "#0a0a0b" }
-          : { background: "#f4f4f1", primaryColor: "#ffffff", primaryTextColor: "#0a0a0b", primaryBorderColor: "#8c8c93", lineColor: "#55555e", secondaryColor: "#ebebe6", tertiaryColor: "#f4f4f1" },
+        themeVariables: diagramTheme(dark ? color.dark : color.light),
       });
       const { svg } = await mermaid.render(`m${id}${dark ? "d" : "l"}`, chart);
       if (!cancelled) setSvg(svg);

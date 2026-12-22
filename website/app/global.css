@@ -3,75 +3,69 @@
 @import "fumadocs-ui/css/preset.css";
 
 /*
- * manuel.software design system on Fumadocs.
- * Tokens from the Design System artifact (project/tokens.json), the same
- * values as manuel.software's src/app/globals.css. Light is primary.
+ * manuel.software design system on Fumadocs. Colours come from
+ * @manuel-software/tokens (manuel-software/packages); this file only maps
+ * them onto Fumadocs' names. Light is primary.
  * Rules: one hue (azulejo cobalt), hairlines not cards, no shadows or
  * gradients, 6px radius on buttons and inputs only, Host Grotesk for words,
  * JetBrains Mono (10–12px) for paths and meta.
  */
+@import "@manuel-software/tokens/tokens.css";
 
 @theme {
   --font-sans: var(--font-host), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
-  --color-fd-background: #f4f4f1;
-  --color-fd-foreground: #0a0a0b;
-  --color-fd-muted: #ebebe6;
-  --color-fd-muted-foreground: #55555e;
-  --color-fd-popover: #ffffff;
-  --color-fd-popover-foreground: #0a0a0b;
-  --color-fd-card: #f4f4f1;
-  --color-fd-card-foreground: #0a0a0b;
-  --color-fd-border: #dcdcd6;
-  --color-fd-primary: #1d3fd8;
-  --color-fd-primary-foreground: #f4f4f1;
-  --color-fd-secondary: #ebebe6;
-  --color-fd-secondary-foreground: #0a0a0b;
-  --color-fd-accent: #ebebe6;
-  --color-fd-accent-foreground: #0a0a0b;
-  --color-fd-ring: #0a0a0b;
+  --color-fd-background: var(--background);
+  --color-fd-foreground: var(--foreground);
+  --color-fd-muted: var(--muted);
+  --color-fd-muted-foreground: var(--muted-foreground);
+  --color-fd-popover: var(--popover);
+  --color-fd-popover-foreground: var(--popover-foreground);
+  --color-fd-card: var(--card);
+  --color-fd-card-foreground: var(--card-foreground);
+  --color-fd-border: var(--border);
+  --color-fd-primary: var(--accent);
+  --color-fd-primary-foreground: var(--accent-foreground);
+  --color-fd-secondary: var(--secondary);
+  --color-fd-secondary-foreground: var(--secondary-foreground);
+  --color-fd-accent: var(--muted);
+  --color-fd-accent-foreground: var(--foreground);
+  --color-fd-ring: var(--ring);
   --color-fd-overlay: rgba(10, 10, 11, .2);
 }
 
+/* Repeated for .dark so it wins over fumadocs-ui's own .dark palette. */
 .dark {
-  --color-fd-background: #0a0a0b;
-  --color-fd-foreground: #f2f2f0;
-  --color-fd-muted: #141417;
-  --color-fd-muted-foreground: #a1a1a8;
-  --color-fd-popover: #141417;
-  --color-fd-popover-foreground: #f2f2f0;
-  --color-fd-card: #0a0a0b;
-  --color-fd-card-foreground: #f2f2f0;
-  --color-fd-border: #222226;
-  --color-fd-primary: #7b93ff;
-  --color-fd-primary-foreground: #0a0a0b;
-  --color-fd-secondary: #141417;
-  --color-fd-secondary-foreground: #f2f2f0;
-  --color-fd-accent: #141417;
-  --color-fd-accent-foreground: #f2f2f0;
-  --color-fd-ring: #f2f2f0;
+  --color-fd-background: var(--background);
+  --color-fd-foreground: var(--foreground);
+  --color-fd-muted: var(--muted);
+  --color-fd-muted-foreground: var(--muted-foreground);
+  --color-fd-popover: var(--popover);
+  --color-fd-popover-foreground: var(--popover-foreground);
+  --color-fd-card: var(--card);
+  --color-fd-card-foreground: var(--card-foreground);
+  --color-fd-border: var(--border);
+  --color-fd-primary: var(--accent);
+  --color-fd-primary-foreground: var(--accent-foreground);
+  --color-fd-secondary: var(--secondary);
+  --color-fd-secondary-foreground: var(--secondary-foreground);
+  --color-fd-accent: var(--muted);
+  --color-fd-accent-foreground: var(--foreground);
+  --color-fd-ring: var(--ring);
 }
 .dark #nd-sidebar {
-  --color-fd-muted: #141417;
-  --color-fd-secondary: #141417;
-  --color-fd-muted-foreground: #a1a1a8;
+  --color-fd-muted: var(--muted);
+  --color-fd-secondary: var(--secondary);
+  --color-fd-muted-foreground: var(--muted-foreground);
 }
 
 :root {
-  --ms-accent: #1d3fd8;
-  --ms-accent-fg: #f4f4f1;
-  --ms-faint: #696970;
-  --ms-input: #8c8c93;
-  --ms-btn2-border: rgba(10, 10, 11, .25);
-  --ms-btn2-fill: rgba(244, 244, 241, .6);
-}
-.dark {
-  --ms-accent: #7b93ff;
-  --ms-accent-fg: #0a0a0b;
-  --ms-faint: #85858d;
-  --ms-input: #62626a;
-  --ms-btn2-border: rgba(255, 255, 255, .3);
-  --ms-btn2-fill: rgba(10, 10, 11, .55);
+  --ms-accent: var(--accent);
+  --ms-accent-fg: var(--accent-foreground);
+  --ms-faint: var(--faint);
+  --ms-input: var(--input);
+  --ms-btn2-border: var(--secondary-button-border);
+  --ms-btn2-fill: var(--secondary-button-fill);
 }
 
 html { scrollbar-gutter: stable; }
