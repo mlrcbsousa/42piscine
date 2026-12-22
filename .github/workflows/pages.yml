@@ -16,8 +16,8 @@ permissions:
 # GitHub Pages paths are case-sensitive and follow the repo name, so the base
 # path and canonical URL come from it (a rename then needs no code change).
 env:
-  DOCS_BASE_PATH: /${{ github.event.repository.name }}
-  SITE_URL_CANONICAL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+  DOCS_BASE_PATH: ""
+  SITE_URL_CANONICAL: https://c-fundamentals.manuel.software
 
 concurrency:
   group: pages-${{ github.ref }}
