@@ -50,7 +50,7 @@ for (const x of exercises()) {
   const label = `${x.mod}/${x.ex}`;
   const casesDir = join(root, "tests/cases", x.mod, x.ex);
   const cases = existsSync(casesDir) ? readdirSync(casesDir).filter((c) => statSync(join(casesDir, c)).isDirectory()).sort() : [];
-  const build = mkdtempSync(join(tmpdir(), "piscine-"));
+  const build = mkdtempSync(join(tmpdir(), "c-fundamentals-"));
   let bin = null;
   if (x.e.kind !== "sh") {
     bin = join(build, x.bin);

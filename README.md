@@ -43,3 +43,7 @@ make docs                     # the docs site and the runner in site/ (make help
 Most exercises are a function with no `main`: `tests/drivers/` has a small `main` for each, which calls it with its arguments and compares with the C library where there is an equivalent. Every C exercise builds with `-Wall -Wextra -Werror`, and CI runs all 165 recorded runs with gcc and clang. See [testing](https://mlrcbsousa.github.io/c-fundamentals/testing/).
 
 The exercises are kept as written during the bootcamp, except where the tests found a bug; each fix is in the history.
+
+## AI usage
+
+An AI assistant helped write the test drivers, the runner, the docs site and the explanations in the docs.
