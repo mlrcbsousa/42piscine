@@ -8,7 +8,7 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "
 import { join } from "node:path";
 import { exercises, meta, root } from "./exercises.mjs";
 
-const repo = process.env.GITHUB_REPOSITORY ?? "mlrcbsousa/42piscine";
+const repo = process.env.GITHUB_REPOSITORY ?? "mlrcbsousa/c-fundamentals";
 const read = (p) => (existsSync(p) ? readFileSync(p, "utf8") : null);
 const lines = (s) => (s ?? "").split("\n").filter((l, i, a) => !(i === a.length - 1 && l === ""));
 const filesIn = (d) => (existsSync(d) ? Object.fromEntries(readdirSync(d, { recursive: true }).filter((f) => statSync(join(d, f)).isFile()).map((f) => [f, readFileSync(join(d, f), "utf8")])) : undefined);
