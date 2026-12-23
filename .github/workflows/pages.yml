@@ -105,8 +105,14 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - working-directory: web
         run: npm ci && npx playwright install --with-deps chromium
+      # Test the public https address, never the deploy's page_url: that one
+      # falls back to http:// while GitHub has no certificate for a custom
+      # domain, and the tests would pass on a site visitors see as broken.
+      # curl verifies the certificate, so a missing or wrong one fails here.
+      - name: The site serves a valid certificate
+        run: curl -fsS --retry 5 --retry-delay 10 --retry-all-errors -o /dev/null -w "%{http_code} %{url_effective}\n" "$SITE_URL_CANONICAL/"
       - working-directory: web
         env:
-          SITE_URL: ${{ needs.deploy.outputs.url }}
+          SITE_URL: ${{ env.SITE_URL_CANONICAL }}/
           EXPECT_SHA: ${{ github.sha }}
         run: npx playwright test
