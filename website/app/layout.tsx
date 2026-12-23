@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { color } from "@manuel-software/tokens";
 import { siteIcons } from "@/lib/meta";
 import { Host_Grotesk, JetBrains_Mono } from "next/font/google";
 import { DocsLayout } from "fumadocs-ui/layouts/docs";
@@ -21,8 +22,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f4f1" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0b" },
+    { media: "(prefers-color-scheme: light)", color: color.light.background },
+    { media: "(prefers-color-scheme: dark)", color: color.dark.background },
   ],
 };
 
